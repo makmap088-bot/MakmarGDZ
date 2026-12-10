@@ -1,0 +1,6 @@
+[build]
+  publish = "."
+  command = "exit 0"
+
+[functions]
+  directory = "netlify/functions"

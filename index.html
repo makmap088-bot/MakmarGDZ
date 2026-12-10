@@ -1,0 +1,3282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MakmarGDZ</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e1a;
+  --card:#12182b;
+  --card2:#1a2238;
+  --field:#0f1526;
+  --accent:#f1c40f;
+  --accent2:#f9e79f;
+  --green:#00d2a0;
+  --red:#ff6b6b;
+  --orange:#f39c12;
+  --text:#f5f7ff;
+  --muted:#9aa8c7;
+  --border:rgba(255,255,255,.1);
+  --glow:rgba(241,196,15,.22);
+  --frost:rgba(200,230,255,.15);
+  --bg2:#0d1220;
+  --snow:#e8f4ff;
+  --btn-text:#1a1200;
+  box-sizing:border-box
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0e1a;--bg2:#0d1220;--card:#12182b;--card2:#1a2238;--field:#0f1526;
+    --accent:#f1c40f;--accent2:#f9e79f;--green:#00d2a0;--red:#ff6b6b;--orange:#f39c12;
+    --text:#f5f7ff;--muted:#9aa8c7;--border:rgba(255,255,255,.1);--glow:rgba(241,196,15,.22);
+    --snow:#e8f4ff;--btn-text:#1a1200
+  }
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    --bg:#eef2f8;--bg2:#e4eaf3;--card:#ffffff;--card2:#f0f4fb;--field:#f5f7fc;
+    --accent:#c9a227;--accent2:#8a7018;--green:#0a9c74;--red:#d94c4c;--orange:#e67e22;
+    --text:#1a1d36;--muted:#5a6280;--border:rgba(20,30,60,.12);--glow:rgba(201,162,39,.16);
+    --snow:#4a6a8a;--btn-text:#1a1200
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a0e1a;--bg2:#0d1220;--card:#12182b;--card2:#1a2238;--field:#0f1526;
+  --accent:#f1c40f;--accent2:#f9e79f;--green:#00d2a0;--red:#ff6b6b;--orange:#f39c12;
+  --text:#f5f7ff;--muted:#9aa8c7;--border:rgba(255,255,255,.1);--glow:rgba(241,196,15,.22);
+  --snow:#e8f4ff;--btn-text:#1a1200
+}
+:root[data-theme="light"]{
+  --bg:#eef2f8;--bg2:#e4eaf3;--card:#ffffff;--card2:#f0f4fb;--field:#f5f7fc;
+  --accent:#c9a227;--accent2:#8a7018;--green:#0a9c74;--red:#d94c4c;--orange:#e67e22;
+  --text:#1a1d36;--muted:#5a6280;--border:rgba(20,30,60,.12);--glow:rgba(201,162,39,.16);
+  --snow:#4a6a8a;--btn-text:#1a1200
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  font-family:'Manrope',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  line-height:1.5;
+  background-image:
+    radial-gradient(ellipse 90% 50% at 50% -10%,var(--glow),transparent),
+    radial-gradient(ellipse 60% 40% at 80% 100%,rgba(100,180,255,.06),transparent),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+  overflow-x:hidden
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23888' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity:.5
+}
+.app{position:relative;z-index:2;max-width:540px;margin:0 auto;padding:16px;min-height:100vh;padding-bottom:40px}
+@media (min-width:900px){
+  .app{max-width:980px;padding:24px 32px 48px}
+  .menu-grid{grid-template-columns:repeat(3,1fr)!important;gap:14px}
+  .card{padding:20px 22px}
+  .header{padding-bottom:12px}
+  .ny-banner{max-width:640px;margin-left:auto;margin-right:auto}
+  #m6-nums,#m6-secs,.chips{max-height:280px;overflow:auto}
+  .logo{font-size:1.25rem}
+}
+@media (min-width:1200px){
+  .app{max-width:1100px}
+  .menu-grid{grid-template-columns:repeat(4,1fr)!important}
+}
+.header{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 18px;gap:8px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;cursor:pointer}
+.logo i{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#f1c40f,#f39c12);display:grid;place-items:center;font-style:normal;font-size:18px;color:#fff}
+.badge{font-size:.72rem;font-weight:700;padding:5px 12px;border-radius:99px;background:var(--card2);color:var(--accent2);white-space:nowrap}
+.badge.hot{background:rgba(217,76,76,.15);color:var(--red)}
+.badge.dev{background:rgba(108,92,231,.2);color:var(--accent)}
+.rainbow{background:linear-gradient(90deg,#ff6b6b,#feca57,#48dbfb,#ff9ff3,#54a0ff,#5f27cd);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;animation:rainbow-shift 3s linear infinite;background-size:200% auto}
+@keyframes rainbow-shift{to{background-position:200% center}}
+.lb-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;margin-bottom:6px;background:var(--card2)}
+.lb-rank{width:28px;height:28px;border-radius:8px;background:var(--glow);display:grid;place-items:center;font-weight:800;font-size:.85rem;flex-shrink:0}
+.lb-rank.gold{background:#f1c40f;color:#000}.lb-rank.silver{background:#bdc3c7;color:#000}.lb-rank.bronze{background:#e67e22;color:#fff}
+.ach{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;background:var(--card2)}
+.ach.locked{opacity:.45;filter:grayscale(.8)}
+.ach-icon{font-size:1.6rem;line-height:1}
+.ach-pts{font-size:.75rem;color:var(--accent2);font-weight:700}
+.screen{display:none}.screen.on{display:block;animation:in .2s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:14px}
+h1{font-size:1.55rem;font-weight:800;margin-bottom:8px}
+h2{font-size:1.1rem;font-weight:700;margin-bottom:6px}
+h3{font-size:.95rem;font-weight:700;margin:12px 0 6px}
+.muted{color:var(--muted);font-size:.9rem}
+.hero{text-align:center;padding:22px 8px 18px}.hero .muted{max-width:340px;margin:0 auto}
+.btn{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--card2);color:var(--text);font:600 .95rem inherit;font-family:inherit;cursor:pointer;margin-bottom:8px;text-align:left;transition:.15s}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--orange));color:var(--btn-text);border:0;justify-content:center}
+.btn.ghost{background:transparent;color:var(--muted);justify-content:center}
+.btn.danger{background:rgba(217,76,76,.12);color:var(--red);border-color:rgba(217,76,76,.3)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{padding:10px 14px;font-size:.88rem;margin-bottom:6px}
+.num{width:28px;height:28px;border-radius:8px;background:var(--glow);color:var(--accent2);display:grid;place-items:center;font-size:.8rem;font-weight:700;flex-shrink:0}
+.soon{margin-left:auto;font-size:.68rem;color:var(--muted);font-weight:600}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.78rem;color:var(--muted);font-weight:600;margin-bottom:6px}
+input,textarea,select{width:100%;background:var(--field);border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:var(--text);font:.95rem inherit;font-family:inherit;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+select{cursor:pointer}
+.ia{display:flex;gap:8px}.ia input{flex:1}.ia button{width:48px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-size:1.1rem;cursor:pointer;flex-shrink:0}
+.tiny{font-size:.75rem;color:var(--muted)}
+.result{background:var(--card);border:1px solid var(--accent);border-radius:16px;padding:18px;margin-top:10px}
+.result a{color:var(--accent2);font-weight:600}
+.ok{color:var(--green);font-weight:700}
+.err{color:var(--red);font-weight:700}
+.warn{color:var(--orange);font-weight:700}
+pre{background:var(--field);padding:12px;border-radius:10px;font-size:.8rem;white-space:pre-wrap;word-break:break-all;margin:10px 0}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.mi{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 10px;text-align:center;cursor:pointer;color:var(--text);font-family:inherit;transition:.15s}
+.mi:hover{border-color:var(--accent)}.mi .ic{font-size:1.5rem}.mi b{display:block;font-size:.88rem;margin-top:6px}.mi span{font-size:.72rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{padding:6px 12px;border-radius:99px;background:var(--card2);border:1px solid var(--border);font-size:.8rem;font-weight:600;cursor:pointer;color:var(--text)}
+.chip:hover,.chip.on{border-color:var(--accent);background:var(--glow)}
+.chip.sm{padding:4px 10px;font-size:.75rem}
+/* toast styles moved below */
+
+.top-beta{text-align:right;margin-bottom:4px}
+.beta{font-size:.65rem;font-weight:800;padding:3px 8px;border-radius:6px;background:rgba(108,92,231,.15);color:var(--accent)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
+.stat{background:var(--card2);border-radius:12px;padding:14px 8px;text-align:center}
+.stat b{display:block;font-size:1.3rem;font-weight:800}.stat span{font-size:.72rem;color:var(--muted)}
+.divider{height:1px;background:var(--border);margin:14px 0}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:.72rem;font-weight:700}
+.tag.red{background:rgba(217,76,76,.15);color:var(--red)}
+.tag.yellow{background:rgba(230,126,34,.15);color:var(--orange)}
+.tag.green{background:rgba(10,156,116,.15);color:var(--green)}
+.list-item{padding:12px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;background:var(--card2)}
+.list-item h4{font-size:.9rem;margin-bottom:4px}
+.progress{height:8px;background:var(--field);border-radius:99px;overflow:hidden;margin:8px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#6c5ce7,#a29bfe);transition:width .3s}
+.table{width:100%;border-collapse:collapse;font-size:.85rem;margin:10px 0;table-layout:fixed}
+.table th,.table td{border:1px solid var(--border);padding:10px 8px;text-align:center;word-break:break-word}
+.table th{background:var(--card2);font-weight:700}
+.table td{background:var(--card)}
+.irr-table th:nth-child(1),.irr-table td:nth-child(1){width:30%}
+.irr-table th:nth-child(2),.irr-table td:nth-child(2){width:35%}
+.irr-table th:nth-child(3),.irr-table td:nth-child(3){width:35%}
+#irr-list{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sudoku{display:grid;grid-template-columns:repeat(9,1fr);gap:1px;background:var(--border);border:2px solid var(--text);max-width:320px;margin:12px auto}
+.sudoku input{width:100%;aspect-ratio:1;border:0;text-align:center;font-weight:700;font-size:1rem;background:var(--card);color:var(--text);padding:0}
+.sudoku input:focus{background:var(--glow);outline:none}
+.sudoku input.fixed{background:var(--card2);color:var(--muted)}
+.flash{perspective:1000px;margin:16px 0}
+.flash-inner{position:relative;width:100%;min-height:160px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.flash-front,.flash-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.1rem;font-weight:600;border:1px solid var(--border)}
+.flash-front{background:var(--card2)}
+.flash-back{background:linear-gradient(135deg,#f1c40f,#e67e22);color:#1a1200;transform:rotateY(180deg)}
+.q-item{padding:14px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;cursor:pointer;transition:.15s}
+.q-item:hover{border-color:var(--accent)}
+.q-item.correct{border-color:var(--green);background:rgba(10,156,116,.1)}
+.q-item.wrong{border-color:var(--red);background:rgba(217,76,76,.1)}
+.ptable{display:grid;grid-template-columns:repeat(18,1fr);gap:2px;font-size:.55rem;overflow-x:auto}
+.ptable .el{aspect-ratio:1;min-width:28px;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;background:var(--card2);border:1px solid var(--border);padding:1px}
+.ptable .el:hover{border-color:var(--accent)}
+.ptable .el b{font-size:.7rem}
+.ptable .el.alkali{background:#ffcdd2}.ptable .el.alkearth{background:#ffe0b2}.ptable .el.trans{background:#bbdefb}.ptable .el.nonmet{background:#c8e6c9}.ptable .el.noble{background:#e1bee7}.ptable .el.halogen{background:#fff9c4}.ptable .el.metalloid{background:#d7ccc8}.ptable .el.lanth{background:#f8bbd9}.ptable .el.act{background:#ffccbc}
+.theme-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--card2);cursor:pointer;display:grid;place-items:center;font-size:1rem}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:8px 14px;border-radius:99px;border:1px solid var(--border);background:var(--card2);font-size:.82rem;font-weight:600;cursor:pointer;color:var(--text)}
+.tab.on{background:linear-gradient(135deg,#f1c40f,#e67e22);color:#1a1200;border-color:var(--accent)}
+.ans-box{background:var(--field);border-radius:12px;padding:14px;margin:10px 0;line-height:1.6}
+.ans-steps{margin:8px 0}
+.ans-steps .step{margin:6px 0;padding:8px 10px;background:var(--field);border-radius:10px;border-left:3px solid var(--accent)}
+.ans-steps .step b{color:var(--accent2)}
+.col-math{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.95rem;
+  line-height:1.35;
+  white-space:pre;
+  background:var(--field);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px 14px;
+  margin:8px 0;
+  overflow-x:auto;
+  color:var(--text);
+}
+.col-math .hl{color:var(--accent);font-weight:700}
+.ans-final{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--glow);border:1px solid var(--border);font-weight:700}
+
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.9em;margin:0 2px}
+.frac span:first-child{border-bottom:1px solid currentColor;padding:0 3px;line-height:1.2}
+.frac span:last-child{padding:0 3px;line-height:1.2}
+.mix{display:inline-flex;align-items:center;gap:2px}
+.hidden{display:none!important}
+.score-big{font-size:2.5rem;font-weight:800;text-align:center;margin:12px 0}
+.diary-item{border-left:4px solid var(--accent);padding:12px 14px;margin-bottom:10px;background:var(--card2);border-radius:0 12px 12px 0}
+.diary-item.urgent{border-left-color:var(--red)}
+.diary-item.mid{border-left-color:var(--orange)}
+.diary-item.done{opacity:.6;border-left-color:var(--green)}
+.calc-display{background:var(--field);border:1px solid var(--border);border-radius:14px;padding:16px 18px;font-size:1.8rem;font-weight:700;text-align:right;margin-bottom:12px;min-height:56px;word-break:break-all;font-variant-numeric:tabular-nums}
+.calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.calc-keys.sci{grid-template-columns:repeat(5,1fr)}
+.ck{padding:14px 8px;border:1px solid var(--border);border-radius:12px;background:var(--card2);color:var(--text);font:700 1.05rem inherit;cursor:pointer;transition:.12s}
+.ck:hover{border-color:var(--accent)}.ck:active{transform:scale(.96)}
+.ck.op{background:var(--glow);color:var(--accent2)}
+.ck.eq{background:linear-gradient(135deg,#f1c40f,#e67e22);color:#fff;border:0}
+.ck.fn{font-size:.82rem;padding:12px 4px}
+.ck.wide{grid-column:span 2}
+.net-note{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.55)}
+.net-note[hidden]{display:none}
+.net-box{max-width:380px;width:100%;background:var(--card,#fff);color:var(--text,#111);border:1px solid var(--border,#ddd);border-radius:18px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.net-box h3{margin:0 0 8px;font-size:1.1rem}.net-box p{margin:0 0 16px;line-height:1.5;font-size:.95rem}
+.net-box button{width:100%;padding:12px;border:0;border-radius:12px;background:var(--accent,#6c5ce7);color:#fff;font:700 1rem inherit;font-family:inherit;cursor:pointer}
+
+/* === New Year / Winter extras === */
+.card{
+  position:relative;
+  border:1px solid var(--border);
+  box-shadow:0 8px 32px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+  overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:.35;
+  border-radius:18px 18px 0 0;
+  pointer-events:none;
+}
+.btn.primary{
+  background:linear-gradient(135deg,var(--accent),var(--orange))!important;
+  color:var(--btn-text)!important;
+  border:0!important;
+  box-shadow:0 0 16px var(--glow),0 4px 12px rgba(0,0,0,.15);
+  font-weight:800;
+}
+.btn.primary:hover{filter:brightness(1.06);box-shadow:0 0 22px var(--glow)}
+.logo i{box-shadow:0 0 16px rgba(241,196,15,.4)}
+.badge{background:rgba(241,196,15,.15);color:var(--accent2)}
+.ny-banner{
+  text-align:center;padding:12px 14px;margin-bottom:14px;
+  background:linear-gradient(135deg,var(--glow),rgba(100,180,255,.08));
+  border:1px solid var(--border);
+  border-radius:16px;position:relative;overflow:hidden;
+}
+.ny-banner::after{
+  content:'❄';position:absolute;top:4px;right:10px;font-size:1.2rem;opacity:.5;animation:spin 8s linear infinite
+}
+.ny-timer{font-size:1.6rem;font-weight:800;letter-spacing:1px;color:var(--accent2);margin:4px 0}
+.ny-label{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.ny-congrats{
+  font-size:1.4rem;font-weight:800;
+  background:linear-gradient(90deg,#ff6b6b,#feca57,#48dbfb,#ff9ff3);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:rainbow-shift 3s linear infinite;background-size:200% auto;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.snowflake{
+  position:fixed;
+  top:-12px;
+  left:0;
+  color:var(--snow, #e8f4ff);
+  font-size:1rem;
+  opacity:.75;
+  pointer-events:none;
+  z-index:99999;
+  text-shadow:0 0 6px rgba(255,255,255,.85);
+  user-select:none;
+  line-height:1;
+  will-change:transform,opacity;
+  animation-name:fall;
+  animation-timing-function:linear;
+  animation-iteration-count:1;
+  animation-fill-mode:forwards;
+}
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0deg);opacity:.85}
+  100%{transform:translateY(110vh) rotate(360deg);opacity:.12}
+}
+@keyframes snow-fall{
+  0%{transform:translateY(0) rotate(0deg);opacity:.9}
+  100%{transform:translateY(110vh) rotate(720deg);opacity:.15}
+}
+.header{position:relative}
+.header::after{
+  content:'❄ ❄ ❄';position:absolute;top:-2px;left:50%;transform:translateX(-50%);
+  font-size:.65rem;letter-spacing:8px;opacity:.4;pointer-events:none
+}
+
+
+/* Telegram-like sheets & popups */
+.sheet-overlay{
+  position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.45);
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .22s ease;
+}
+.sheet-overlay.on{opacity:1;pointer-events:auto}
+.sheet-overlay.center{align-items:center;padding:20px}
+.sheet{
+  width:100%;max-width:480px;max-height:92vh;overflow:auto;
+  background:var(--card);color:var(--text);
+  border-radius:18px 18px 0 0;
+  padding:12px 18px 28px;
+  box-shadow:0 -8px 40px rgba(0,0,0,.35);
+  transform:translateY(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);
+}
+.sheet-overlay.center .sheet{
+  border-radius:18px;transform:translateY(12px) scale(.96);
+  max-width:400px;padding:20px 18px 18px;
+}
+.sheet-overlay.on .sheet{transform:none}
+.sheet-handle{
+  width:36px;height:4px;border-radius:99px;background:var(--muted);
+  opacity:.35;margin:4px auto 14px;
+}
+.sheet h3{margin:0 0 6px;font-size:1.15rem}
+.sheet .sheet-sub{color:var(--muted);font-size:.9rem;margin:0 0 16px;line-height:1.4}
+.sheet .field{margin-bottom:12px}
+.sheet .field label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:4px}
+.sheet .field input,.sheet .field select{
+  width:100%;padding:14px 14px;border-radius:12px;border:1px solid var(--border);
+  background:var(--field);color:var(--text);font:inherit;box-sizing:border-box;
+}
+.sheet .field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.sheet-actions{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.sheet-actions .btn{margin:0}
+.sheet-step{display:flex;gap:6px;justify-content:center;margin-bottom:14px}
+.sheet-step i{width:8px;height:8px;border-radius:50%;background:var(--border);display:inline-block}
+.sheet-step i.on{background:var(--accent);box-shadow:0 0 8px var(--glow)}
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(100px);
+  background:rgba(30,30,40,.92);color:#fff;padding:12px 18px;border-radius:14px;
+  font-weight:600;font-size:.9rem;opacity:0;transition:.28s cubic-bezier(.2,.8,.2,1);
+  z-index:10001;max-width:min(92%,360px);text-align:center;
+  box-shadow:0 8px 28px rgba(0,0,0,.35);backdrop-filter:blur(10px);
+  pointer-events:none;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{background:rgba(0,150,100,.92)}
+.toast.err{background:rgba(180,40,40,.92)}
+.toast.warn{background:rgba(180,120,20,.92)}
+@media(min-width:600px){
+  .sheet-overlay{align-items:center;padding:24px}
+  .sheet{border-radius:18px;transform:translateY(16px) scale(.97)}
+  .sheet-overlay.on .sheet{transform:none}
+  .sheet-handle{display:none}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="logo" onclick="try{go('menu')}catch(e){}">
+      <img src="icon-makmargdz.jpg" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:10px;object-fit:cover;box-shadow:0 0 12px rgba(241,196,15,.4)">
+      MakmarGDZ
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="theme-btn" onclick="go('settings')" title="Настройки">⚙️</button>
+      <span class="badge" id="badge" hidden></span>
+    </div>
+  </div>
+  <div class="ny-banner" id="ny-banner">
+    <div class="ny-label">🎄 До Нового 2027 года</div>
+    <div class="ny-timer" id="ny-timer">--:--:--</div>
+    <div class="tiny" id="ny-sub">дней : часов : минут : секунд</div>
+  </div>
+
+  <!-- START -->
+  <div id="s-start" class="screen on">
+    <div class="hero">
+      <h1>👋 Привет!</h1>
+      <p class="muted">Я MakmarGDZ — помощник в учёбе. ГДЗ, конспекты, шпаргалки, тесты. С Новым годом! 🎄</p>
+    </div>
+    <div class="card">
+      <h2>Выбери режим входа</h2>
+      <button class="btn" onclick="openReg()"><span class="num">1</span>Зарегистрироваться</button>
+      <button class="btn" onclick="go('login')"><span class="num">2</span>Войти (ник + пароль)</button>
+      <button class="btn" onclick="go('login-code')"><span class="num">3</span>Войти по коду профиля</button>
+    </div>
+    <p class="muted" style="text-align:center;margin-top:12px"><a href="privacy.html">Политика конфиденциальности</a></p>
+  </div>
+
+  <!-- REGISTER -->
+  <div id="s-reg" class="screen"><div class="card">
+    <h2>Регистрация</h2>
+    <p class="muted" style="margin-bottom:14px">Как в мессенджере: ник, пароль — и готово.</p>
+    <div class="field"><label>Имя пользователя</label><input id="r-name" placeholder="например, anna_6a" autocomplete="username"></div>
+    <div class="field"><label>Пароль</label><input id="r-pass" type="password" placeholder="минимум 8 символов" autocomplete="new-password"></div>
+    <div class="field"><label>Повтори пароль</label><input id="r-pass2" type="password" placeholder="ещё раз" autocomplete="new-password"></div>
+    <div class="field"><label>Класс (необязательно)</label><input id="r-cls" placeholder="6" inputmode="numeric"></div>
+    <button class="btn primary" onclick="register()">Создать аккаунт</button>
+    <button class="btn ghost" onclick="go('start')">← Назад</button>
+  </div></div>
+
+  <div id="s-login" class="screen"><div class="card">
+    <h2>🔑 Вход</h2>
+    <p class="muted" style="margin-bottom:14px">Введи ник и пароль.</p>
+    <div class="field"><label>Ник</label><input id="l-name" placeholder="CoolStudent" autocomplete="username"></div>
+    <div class="field"><label>Пароль</label><input id="l-pass" type="password" placeholder="минимум 8 символов" autocomplete="current-password"></div>
+    <button class="btn primary" onclick="loginPass()">Войти</button>
+    <button class="btn ghost" onclick="go('start')">Назад</button>
+  </div></div>
+
+  <!-- LOGIN by code (legacy) -->
+  <div id="s-login-code" class="screen"><div class="card">
+    <h2>🔑 Вход по коду</h2>
+    <p class="muted" style="margin-bottom:16px">Вставь код профиля (начинается с === MAKMARGDZ-PROFILE ===).</p>
+    <div class="field"><label>Код профиля</label><textarea id="l-code" rows="5" placeholder="=== MAKMARGDZ-PROFILE ===&#10;Имя: ...&#10;..."></textarea></div>
+    <button class="btn primary" onclick="login()">Войти</button>
+    <button class="btn ghost" onclick="go('start')">Назад</button>
+  </div></div>
+
+  <!-- MENU -->
+  <div id="s-menu" class="screen">
+    <div class="card">
+      <h2 id="menu-title">📚 MakmarGDZ</h2>
+      <p class="muted" id="menu-sub">Выбери категорию</p>
+    </div>
+    <div class="menu-grid" id="tools"></div>
+    <button class="btn" id="b-prof" onclick="openProfile()" hidden><span class="num">👤</span>Профиль</button>
+    <button class="btn ghost" id="b-logout" onclick="logout()" hidden>Выйти</button>
+  </div>
+
+  <!-- CATEGORY -->
+  <div id="s-cat" class="screen"><div class="card">
+    <h2 id="cat-title"></h2>
+    <p class="muted" style="margin-bottom:12px" id="cat-sub">Выбери функцию</p>
+    <div id="cat-btns"></div>
+    <button class="btn ghost" onclick="go('menu')">← В меню</button>
+  </div></div>
+
+  <!-- GENERIC TOOL (chat-like / form) -->
+  <div id="s-tool" class="screen">
+    <div class="card">
+      <h2 id="tool-title"></h2>
+      <p class="muted" id="tool-desc" style="margin-bottom:14px"></p>
+      <div id="tool-body"></div>
+      <div id="tool-out"></div>
+    </div>
+    <button class="btn ghost" id="tool-back" onclick="go('menu')">← Назад</button>
+  </div>
+
+  <!-- GDZ -->
+  <div id="s-gdz" class="screen">
+    <div class="card">
+      <h2>📘 ГДЗ</h2>
+      <p class="muted" style="margin-bottom:14px">Решения по номерам с подробными шагами.</p>
+      <button class="btn primary" onclick="openM6()"><span class="num">📐</span>Математика 6 — по номерам</button>
+      <button class="btn" onclick="openLocalBook('GEO56')"><span class="num">🌍</span>География 5–6 — по номерам</button>
+      <button class="btn" onclick="openLocalBook('BIO56')"><span class="num">🧬</span>Биология 5–6 — по номерам</button>
+      <button class="btn" onclick="openLocalBook('RUS6')"><span class="num">📖</span>Русский 6 — по номерам</button>
+      <button class="btn" onclick="openLib()"><span class="num">📚</span>Каталог учебников</button>
+      <button class="btn" onclick="go('gdz-search')"><span class="num">🔎</span>Поиск + ИИ</button>
+      <button class="btn" onclick="openGdzQuick()"><span class="num">⚡</span>Быстрый запрос</button>
+      <button class="btn" onclick="window.Social&&Social.openNetwork()"><span class="num">🌐</span>Сеть ГДЗ · чаты</button>
+      <button class="btn ghost" onclick="go('menu')">← В меню</button>
+    </div>
+  </div>
+
+  <!-- GDZ SEARCH -->
+  <div id="s-gdz-search" class="screen">
+    <div class="card">
+      <h2>🔎 Поиск ГДЗ</h2>
+      <p class="muted" style="margin-bottom:14px">Заполни данные — получишь готовые ссылки на решебники и формат ответа.</p>
+      <div class="field"><label>Предмет</label>
+        <select id="g-subj">
+          <option>Алгебра</option><option>Геометрия</option><option>Математика</option>
+          <option>Русский язык</option><option>Литература</option><option>Физика</option>
+          <option>Химия</option><option>Биология</option><option>История</option>
+          <option>География</option><option>Английский язык</option><option>Информатика</option>
+        </select>
+      </div>
+      <div class="field"><label>Класс</label>
+        <select id="g-cls"><option>5</option><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option><option>11</option></select>
+      </div>
+      <div class="field"><label>Автор учебника</label>
+        <input id="g-auth" list="authors" placeholder="Мерзляк">
+        <datalist id="authors">
+          <option value="Мерзляк"><option value="Мордкович"><option value="Макарычев"><option value="Атанасян">
+          <option value="Перышкин"><option value="Ладыженская"><option value="Виленкин"><option value="Габриелян">
+          <option value="Пасечник"><option value="Босова"><option value="Биболетова"><option value="Коровина">
+        </datalist>
+      </div>
+      <div class="field"><label>Номер задания</label><input id="g-num" placeholder="145"></div>
+      <div class="field"><label>Условие (текстом) — для ИИ</label><textarea id="g-task" rows="3" placeholder="Можно не заполнять, если есть фото"></textarea></div>
+      <div class="field"><label>Фото задания (необязательно)</label><input id="g-img" type="file" accept="image/*" onchange="aiPhoto(this)"><span class="tiny" id="g-imgst"></span></div>
+      <button class="btn primary" onclick="aiSolve()">🤖 Решить с ИИ</button>
+      <button class="btn" onclick="solveGdz()">Найти ссылки на решебники</button>
+      <button class="btn ghost" onclick="go('gdz')">← Назад</button>
+    </div>
+    <div id="ai-out"></div>
+    <div id="g-out"></div>
+  </div>
+
+  <!-- MATH 6 -->
+  <div id="s-m6" class="screen">
+    <div class="card">
+      <h2 id="m6-title">📐 Математика 6 класс</h2>
+      <p class="muted" id="m6-sub"></p>
+      <div class="field" style="margin:14px 0 8px"><label>Номер задания (например 1.78 или П.15)</label>
+        <div class="ia"><input id="m6-num" placeholder="1.78" maxlength="16" onkeydown="if(event.key==='Enter')doLocalFind()"><button onclick="doLocalFind()">➤</button></div>
+      </div>
+      <div id="m6-out"></div>
+      <div id="m6-rec-w" hidden><h3>Недавние</h3><div class="chips" id="m6-rec"></div></div>
+      <h3 style="margin-top:16px">Разделы / номера</h3>
+      <div class="chips" id="m6-secs"></div>
+      <p class="tiny" id="m6-st"></p>
+      <div class="chips" id="m6-nums"></div>
+      <p class="tiny" style="margin-top:10px" id="m6-note">Введи номер или выбери параграф — покажем решение по шагам и ответ.</p>
+    </div>
+    <button class="btn ghost" onclick="go('gdz')">← В ГДЗ</button>
+  </div>
+
+  <!-- DIARY -->
+  <div id="s-diary" class="screen">
+    <div class="card">
+      <h2>📔 Умный дневник</h2>
+      <p class="muted" id="diary-info"></p>
+      <div id="diary-list"></div>
+      <div class="divider"></div>
+      <h3>Добавить задание</h3>
+      <div class="field"><label>Предмет</label><input id="d-subj" placeholder="Алгебра"></div>
+      <div class="field"><label>Задание</label><input id="d-task" placeholder="№145, №146"></div>
+      <div class="field"><label>Срок (дней)</label><input id="d-days" type="number" value="1" min="0" max="30"></div>
+      <div class="field"><label>Минут примерно</label><input id="d-mins" type="number" value="20" min="5" max="180"></div>
+      <button class="btn primary" onclick="addDiary()">Добавить</button>
+    </div>
+    <div class="card" id="diary-plan" hidden>
+      <h2>📊 План на сегодня</h2>
+      <div id="diary-plan-body"></div>
+    </div>
+    <button class="btn ghost" onclick="go('menu')">← В меню</button>
+  </div>
+
+  <!-- PROFILE -->
+  <div id="s-profile" class="screen"><div class="card">
+    <h2>👤 Профиль</h2>
+    <div id="p-info" style="margin:12px 0"></div>
+    <div class="row" style="margin-bottom:10px">
+      <button class="btn sm" onclick="go('achievements')">🏅 Достижения</button>
+      <button class="btn sm" onclick="go('leaderboard')">🏆 Лидеры</button>
+    </div>
+    <button class="btn" onclick="showCode()">📋 Показать код профиля</button>
+    <div id="p-code" hidden><pre id="p-pre"></pre><button class="btn primary" onclick="copyCode()">Скопировать</button></div>
+    <button class="btn" onclick="showMGDZ()">💎 Код MGDZ</button>
+    <button class="btn" onclick="window.Social&&Social.openUsername()">@ Юзернейм</button>
+    <button class="btn" onclick="window.Social&&Social.openNetwork()">🌐 Сеть ГДЗ</button>
+    <div id="p-mgdz" hidden><pre id="p-mgdz-pre"></pre></div>
+    <button class="btn" onclick="LocalAdmin.open()">🛡 Локальная админ-панель</button>
+    <div id="admin-panel" hidden style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
+      <h3>🛠 Админ</h3>
+      <div class="field"><label>Ник пользователя</label><input id="adm-nick" placeholder="ник"></div>
+      <button class="btn sm primary" onclick="adminGiveRainbow()">🌈 Выдать радужный ник</button>
+      <button class="btn sm" onclick="adminAddPoints()">+100 очков</button>
+      <button class="btn sm danger" onclick="adminRevokeRainbow()">Снять радугу</button>
+      <div class="field" style="margin-top:10px"><label>Значение (очки или новый пароль)</label><input id="adm-val" placeholder="500"></div>
+      <button class="btn sm" onclick="admList()">📋 Пользователи</button>
+      <button class="btn sm" onclick="admCmd('setpoints')">🎯 Задать очки</button>
+      <button class="btn sm" onclick="admCmd('resetpass')">🔑 Новый пароль</button>
+      <button class="btn sm" onclick="admCmd('resetai')">🧹 Сброс лимита ИИ</button>
+      <button class="btn sm danger" onclick="admCmd('ban')">🚫 Бан</button>
+      <button class="btn sm" onclick="admCmd('unban')">✅ Разбан</button>
+      <button class="btn sm" onclick="admCmd('makeadmin')">👑 Дать админа</button>
+      <button class="btn sm" onclick="admCmd('unadmin')">Снять админа</button>
+      <button class="btn sm danger" onclick="admCmd('delete')">🗑 Удалить</button>
+      <div id="adm-out" style="margin-top:10px"></div>
+    </div>
+    <button class="btn danger" onclick="logout()">Выйти из профиля</button>
+    <button class="btn ghost" onclick="go('menu')">← В меню</button>
+  </div></div>
+
+  <!-- ACHIEVEMENTS -->
+  <div id="s-achievements" class="screen"><div class="card">
+    <h2>🏅 Достижения</h2>
+    <p class="muted" id="ach-summary" style="margin-bottom:12px"></p>
+    <div id="ach-list"></div>
+    <button class="btn ghost" onclick="go('profile')">← В профиль</button>
+  </div></div>
+
+  <!-- LEADERBOARD -->
+  <div id="s-leaderboard" class="screen"><div class="card">
+    <h2>🏆 Таблица лидеров</h2>
+    <p class="muted" style="margin-bottom:12px">По очкам на этом устройстве. Для общей таблицы нужен сервер.</p>
+    <div id="lb-list"></div>
+    <button class="btn ghost" onclick="go('profile')">← В профиль</button>
+  </div></div>
+
+  <!-- CALCULATOR -->
+  <div id="s-calc" class="screen">
+    <div class="card">
+      <h2>🧮 Калькулятор</h2>
+      <div class="tabs">
+        <div class="tab on" onclick="calcTab(this,'basic')">Обычный</div>
+        <div class="tab" onclick="calcTab(this,'sci')">Инж.</div>
+        <div class="tab" onclick="calcTab(this,'frac')">Дроби</div>
+        <div class="tab" onclick="calcTab(this,'eq')">Уравнения</div>
+        <div class="tab" onclick="calcTab(this,'pct')">Проценты</div>
+      </div>
+      <div id="calc-basic">
+        <div class="calc-display" id="calc-display">0</div>
+        <div class="calc-keys" id="calc-keys"></div>
+      </div>
+      <div id="calc-sci" class="hidden">
+        <div class="calc-display" id="calc-display-sci">0</div>
+        <div class="calc-keys sci" id="calc-keys-sci"></div>
+      </div>
+      <div id="calc-frac" class="hidden">
+        <div class="row">
+          <div class="field"><label>Числитель 1</label><input id="f-n1" type="number" value="1"></div>
+          <div class="field"><label>Знаменатель 1</label><input id="f-d1" type="number" value="2"></div>
+        </div>
+        <div class="field"><label>Операция</label>
+          <select id="f-op"><option value="+">+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option></select>
+        </div>
+        <div class="row">
+          <div class="field"><label>Числитель 2</label><input id="f-n2" type="number" value="1"></div>
+          <div class="field"><label>Знаменатель 2</label><input id="f-d2" type="number" value="3"></div>
+        </div>
+        <button class="btn primary" onclick="doFrac()">Вычислить</button>
+      </div>
+      <div id="calc-eq" class="hidden">
+        <div class="field"><label>Линейное ax + b = c</label></div>
+        <div class="row">
+          <div class="field"><label>a</label><input id="e-a" type="number" value="2"></div>
+          <div class="field"><label>b</label><input id="e-b" type="number" value="3"></div>
+          <div class="field"><label>c</label><input id="e-c" type="number" value="11"></div>
+        </div>
+        <button class="btn primary" onclick="doEq()">Решить</button>
+        <div class="field" style="margin-top:14px"><label>Квадратное ax² + bx + c = 0</label></div>
+        <div class="row">
+          <div class="field"><label>a</label><input id="q-a" type="number" value="1"></div>
+          <div class="field"><label>b</label><input id="q-b" type="number" value="-3"></div>
+          <div class="field"><label>c</label><input id="q-c" type="number" value="2"></div>
+        </div>
+        <button class="btn primary" onclick="doQuad()">Решить квадратное</button>
+      </div>
+      <div id="calc-pct" class="hidden">
+        <div class="field"><label>Число</label><input id="p-num" type="number" value="200"></div>
+        <div class="field"><label>Процент %</label><input id="p-pct" type="number" value="15"></div>
+        <button class="btn primary" onclick="doPct()">Вычислить</button>
+      </div>
+      <div id="calc-out" class="result" style="display:none;margin-top:14px"></div>
+    </div>
+    <button class="btn ghost" onclick="go('menu')">← В меню</button>
+  </div>
+
+  <!-- FORMULAS -->
+  <div id="s-formulas" class="screen">
+    <div class="card">
+      <h2>📐 Формулы</h2>
+      <div class="tabs" id="form-tabs"></div>
+      <div id="form-body"></div>
+    </div>
+    <button class="btn ghost" onclick="go('menu')">← В меню</button>
+  </div>
+
+  <!-- PERIODIC -->
+  <div id="s-periodic" class="screen">
+    <div class="card">
+      <h2>🧪 Таблица Менделеева</h2>
+      <p class="muted" style="margin-bottom:10px">Нажми на элемент</p>
+      <div class="ptable" id="ptable"></div>
+      <div id="el-info" class="result" style="display:none;margin-top:14px"></div>
+    </div>
+    <button class="btn ghost" onclick="go('menu')">← В меню</button>
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div id="s-cards" class="screen">
+    <div class="card">
+      <h2>🃏 Карточки</h2>
+      <div class="field"><label>Набор</label>
+        <select id="card-set" onchange="loadCards()">
+          <option value="irr">Неправильные глаголы (EN)</option>
+          <option value="math">Формулы математики</option>
+          <option value="phys">Физика — базовые</option>
+          <option value="hist">История — даты</option>
+          <option value="chem">Химия — валентности</option>
+        </select>
+      </div>
+      <div class="flash" id="flash" onclick="flipCard()">
+        <div class="flash-inner">
+          <div class="flash-front" id="card-q">Вопрос</div>
+          <div class="flash-back" id="card-a">Ответ</div>
+        </div>
+      </div>
+      <p class="tiny" style="text-align:center" id="card-prog"></p>
+      <div class="row">
+        <button class="btn sm" onclick="prevCard()">← Назад</button>
+        <button class="btn sm primary" onclick="nextCard()">Далее →</button>
+      </div>
+    </div>
+    <button class="btn ghost" onclick="go('menu')">← В меню</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="s-quiz" class="screen">
+    <div class="card">
+      <h2>🎯 Викторина</h2>
+      <div id="quiz-start">
+        <div class="field"><label>Тема</label>
+          <select id="quiz-theme">
+            <option value="math">Математика</option>
+            <option value="ru">Русский язык</option>
+            <option value="hist">История</option>
+            <option value="geo">География</option>
+            <option value="phys">Физика</option>
+          </select>
+        </div>
+        <button class="btn primary" onclick="startQuiz()">Начать</button>
+      </div>
+      <div id="quiz-play" class="hidden">
+        <p class="muted" id="quiz-n"></p>
+        <h3 id="quiz-q"></h3>
+        <div id="quiz-opts"></div>
+        <p id="quiz-fb" style="margin-top:10px"></p>
+      </div>
+      <div id="quiz-end" class="hidden">
+        <div class="score-big" id="quiz-score"></div>
+        <p class="muted" style="text-align:center" id="quiz-msg"></p>
+        <button class="btn primary" onclick="startQuiz()">Ещё раз</button>
+      </div>
+    </div>
+    <button class="btn ghost" onclick="go('menu')">← В меню</button>
+  </div>
+
+  <!-- SUDOKU -->
+  <div id="s-sudoku" class="screen">
+    <div class="card">
+      <h2>🔢 Судоку</h2>
+      <p class="muted" style="margin-bottom:10px">Лёгкий уровень. Заполни пустые клетки.</p>
+      <div class="sudoku" id="sudoku"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn sm" onclick="checkSudoku()">Проверить</button>
+        <button class="btn sm" onclick="genSudoku()">Новое</button>
+        <button class="btn sm" onclick="solveSudoku()">Решение</button>
+      </div>
+      <p id="sudoku-msg" style="text-align:center;margin-top:10px"></p>
+    </div>
+    <button class="btn ghost" onclick="go('menu')">← В меню</button>
+  </div>
+
+  <!-- WORD CHAIN GAME -->
+  <div id="s-words" class="screen">
+    <div class="card">
+      <h2>🔤 Игра в слова</h2>
+      <p class="muted" style="margin-bottom:10px">Цепочка существительных. Следующее слово — на последнюю букву предыдущего (ь/ъ/ы/й → предпоследняя).</p>
+      <div id="words-chain" style="max-height:220px;overflow-y:auto;margin-bottom:12px"></div>
+      <p id="words-need" class="ok" style="margin-bottom:10px"></p>
+      <div class="ia">
+        <input id="words-in" placeholder="Твоё слово…" maxlength="30" onkeydown="if(event.key==='Enter')wordsSubmit()">
+        <button onclick="wordsSubmit()">➤</button>
+      </div>
+      <p id="words-msg" style="margin-top:10px;min-height:1.4em"></p>
+      <div class="row" style="margin-top:8px">
+        <button class="btn sm" onclick="wordsHint()">Подсказка</button>
+        <button class="btn sm" onclick="wordsSkip()">Сдаться (ход бота)</button>
+        <button class="btn sm" onclick="wordsRestart()">Заново</button>
+      </div>
+      <p class="tiny" style="margin-top:10px">Использовано: <span id="words-used-n">0</span> · Словарь: <span id="words-dict-n">—</span></p>
+      <div class="divider"></div>
+      <h3>📚 Свой словарь</h3>
+      <p class="muted" style="margin-bottom:8px">Вставь слова (по одному на строку) или загрузи .txt файл. Они добавятся к текущему словарю.</p>
+      <div class="field"><label>Слова</label><textarea id="words-import" rows="4" placeholder="апельсин&#10;небо&#10;окно&#10;..."></textarea></div>
+      <div class="row">
+        <button class="btn sm primary" onclick="wordsImportText()">Добавить из текста</button>
+        <button class="btn sm" onclick="document.getElementById('words-file').click()">Файл .txt</button>
+        <input type="file" id="words-file" accept=".txt,text/plain" style="display:none" onchange="wordsImportFile(event)">
+      </div>
+      <div class="row" style="margin-top:6px">
+        <button class="btn sm" onclick="wordsReplaceDict()">Заменить весь словарь</button>
+        <button class="btn sm danger" onclick="wordsClearCustom()">Сбросить свои слова</button>
+      </div>
+      <p class="tiny" id="words-import-msg" style="margin-top:8px"></p>
+    </div>
+    <button class="btn ghost" onclick="go('menu')">← В меню</button>
+  </div>
+
+  <!-- IRREGULAR -->
+  <div id="s-irr" class="screen">
+    <div class="card">
+      <h2>📖 Неправильные глаголы</h2>
+      <div class="field"><label>Поиск</label><input id="irr-q" placeholder="go / went / gone" oninput="filterIrr()"></div>
+      <div id="irr-list" style="max-height:400px;overflow-y:auto"></div>
+    </div>
+    <button class="btn ghost" onclick="go('menu')">← В меню</button>
+  </div>
+
+  <!-- GEO -->
+  <div id="s-geo" class="screen">
+    <div class="card">
+      <h2>🌍 География</h2>
+      <div class="tabs">
+        <div class="tab on" onclick="geoTab(this,'cap')">Столицы</div>
+        <div class="tab" onclick="geoTab(this,'river')">Реки</div>
+        <div class="tab" onclick="geoTab(this,'mount')">Горы</div>
+      </div>
+      <div class="field"><label>Поиск</label><input id="geo-q" oninput="filterGeo()" placeholder="Россия / Москва"></div>
+      <div id="geo-list"></div>
+    </div>
+    <button class="btn ghost" onclick="go('menu')">← В меню</button>
+  </div>
+
+  <!-- CHEAT / KONSPEKT -->
+  <div id="s-cheat" class="screen">
+    <div class="card">
+      <h2 id="cheat-title">📝 Шпаргалка</h2>
+      <div class="field"><label>Предмет</label>
+        <select id="ch-subj">
+          <option>Алгебра</option><option>Геометрия</option><option>Физика</option>
+          <option>Химия</option><option>Биология</option><option>История</option>
+          <option>Русский язык</option><option>Английский</option>
+        </select>
+      </div>
+      <div class="field"><label>Тема / класс</label><input id="ch-theme" placeholder="Квадратные уравнения, 8 класс"></div>
+      <button class="btn primary" onclick="genCheat()">Сгенерировать</button>
+      <div id="cheat-out"></div>
+    </div>
+    <button class="btn ghost" onclick="go('menu')">← В меню</button>
+  </div>
+
+  <!-- DEV MODE -->
+
+  <!-- SETTINGS -->
+  <div id="s-social" class="screen">
+    <div class="card"><h2>🌐 Сеть ГДЗ</h2><p class="muted">Загрузка…</p></div>
+  </div>
+
+  <div id="s-settings" class="screen">
+    <div class="card">
+      <h2>⚙️ Настройки</h2>
+      <p class="muted" style="margin-bottom:14px">Тема оформления и прочее.</p>
+      <div class="field">
+        <label>Тема</label>
+        <div class="row" style="gap:8px;margin-top:6px">
+          <button class="btn sm" id="theme-dark-btn" onclick="setTheme('dark')">🌙 Тёмная</button>
+          <button class="btn sm" id="theme-light-btn" onclick="setTheme('light')">☀️ Светлая</button>
+        </div>
+      </div>
+      <p class="tiny" id="theme-status" style="margin-top:8px"></p>
+      <button class="btn ghost" onclick="go('menu')">← В меню</button>
+    </div>
+  </div>
+  <div id="s-local-admin" class="screen">
+    <div class="card">
+      <h2>🛡 Локальная админ-панель</h2>
+      <p class="muted" style="margin-bottom:12px">Модерация на этом устройстве: фильтр, нарушения, чаты, локальные пользователи.</p>
+      <div class="ans-box" id="la-stats">—</div>
+      <button class="btn sm primary" onclick="LocalAdmin.refresh()">🔄 Обновить</button>
+      <button class="btn sm" onclick="LocalAdmin.showViolations()">🚩 Нарушения фильтра</button>
+      <button class="btn sm" onclick="LocalAdmin.showChats()">💬 Все локальные чаты</button>
+      <button class="btn sm" onclick="LocalAdmin.showUsers()">👥 Локальные аккаунты</button>
+      <button class="btn sm" onclick="LocalAdmin.showUserGdz()">📘 ГДЗ от пользователей</button>
+      <button class="btn sm danger" onclick="LocalAdmin.clearViolations()">🧹 Очистить журнал нарушений</button>
+      <button class="btn sm danger" onclick="LocalAdmin.wipeSocial()">🗑 Сброс соц. данных (чаты/ГДЗ)</button>
+      <div id="la-out" style="margin-top:12px"></div>
+      <button class="btn ghost" onclick="go('menu')">← В меню</button>
+    </div>
+  </div>
+
+  <div id="s-dev" class="screen">
+    <div class="card">
+      <h2>🛠 Режим разработчика</h2>
+      <p class="muted" style="margin-bottom:12px">Доступные команды</p>
+      <button class="btn sm" onclick="devCmd('debug')">debug</button>
+      <button class="btn sm" onclick="devCmd('profile')">profile</button>
+      <button class="btn sm" onclick="devCmd('reset')">reset</button>
+      <button class="btn sm" onclick="devCmd('code')">code</button>
+      <button class="btn sm" onclick="devCmd('exit')">exit</button>
+      <div id="dev-out" class="ans-box" style="margin-top:12px"></div>
+    </div>
+    <button class="btn ghost" onclick="go('menu')">← В меню</button>
+  </div>
+
+</div>
+<div class="net-note" id="net-note" hidden role="dialog" aria-modal="true" aria-labelledby="net-t">
+  <div class="net-box">
+    <h3 id="net-t">🌐 Онлайн-режим</h3>
+    <p>Для полной работы нужен онлайн-сервер (Netlify + JSONBin).</p>
+    <button type="button" id="net-close">Закрыть</button>
+  </div>
+</div>
+<div class="sheet-overlay" id="sheet-root" hidden>
+  <div class="sheet" id="sheet-panel" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var n=document.getElementById('net-note'),b=document.getElementById('net-close');
+  if(!n) return;
+  n.hidden = true;
+  function close(){ n.hidden = true; }
+  if(b) b.onclick = close;
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
+<script src="config.js"></script>
+<script src="data-math6.js"></script>
+<script src="data-geo56.js"></script>
+<script src="data-bio56.js"></script>
+<script src="data-rus6.js"></script>
+<script src="words-ru.js"></script>
+<script>
+(function(){
+  /* ===== STORAGE ===== */
+  var mem = {};
+  function sget(k){ try{var v=localStorage.getItem(k);return v===null?(mem[k]||null):v}catch(e){return mem[k]||null} }
+  function sset(k,v){ mem[k]=v; try{localStorage.setItem(k,v)}catch(e){} }
+  function sdel(k){ delete mem[k]; try{localStorage.removeItem(k)}catch(e){} }
+  function $(id){ return document.getElementById(id) }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;') }
+  function toast(t, kind){
+    var e=$('toast'); if(!e){try{alert(t)}catch(err){} return}
+    e.textContent=(window.I18N?I18N.tr(t):t);
+    e.className='toast on'+(kind?(' '+kind):'');
+    clearTimeout(window._toastT);
+    window._toastT=setTimeout(function(){ e.classList.remove('on'); e.className='toast'; }, 2600);
+  }
+  window.toast = toast;
+
+  function openSheet(html, opts){
+    opts = opts || {};
+    var root=$('sheet-root'), body=$('sheet-body');
+    if(!root||!body){ console.warn('sheet missing'); return; }
+    body.innerHTML = html;
+    root.hidden = false;
+    root.classList.toggle('center', !!opts.center);
+    requestAnimationFrame(function(){ root.classList.add('on'); });
+    root.onclick = function(e){ if(e.target===root) closeSheet(); };
+  }
+  function closeSheet(){
+    var root=$('sheet-root'); if(!root) return;
+    root.classList.remove('on');
+    setTimeout(function(){ root.hidden=true; var b=$('sheet-body'); if(b)b.innerHTML=''; }, 260);
+  }
+  function confirmSheet(title, text, onYes){
+    openSheet(
+      '<h3>'+esc(title)+'</h3><p class="sheet-sub">'+esc(text)+'</p>'+
+      '<div class="sheet-actions"><button class="btn primary" id="sh-yes">Да</button>'+
+      '<button class="btn ghost" id="sh-no">Отмена</button></div>',
+      {center:true}
+    );
+    setTimeout(function(){
+      var y=$('sh-yes'), n=$('sh-no');
+      if(y) y.onclick=function(){ closeSheet(); if(onYes) onYes(); };
+      if(n) n.onclick=function(){ closeSheet(); };
+    }, 15);
+  }
+  window.openSheet=openSheet; window.closeSheet=closeSheet; window.confirmSheet=confirmSheet;
+
+
+  var profile = null;
+  var devMode = false;
+  try{ profile = JSON.parse(sget('mgdz_profile')||'null') }catch(e){}
+  if(sget('mgdz_devmode')==='1') devMode=true;
+
+  /* ===== THEME ===== */
+  function setTheme(next){
+    document.documentElement.setAttribute('data-theme', next);
+    sset('mgdz_theme', next);
+    var st = $('theme-status');
+    if(st) st.textContent = next === 'light' ? 'Сейчас: светлая тема' : 'Сейчас: тёмная тема';
+  }
+  function toggleTheme(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    setTheme(cur === 'light' ? 'dark' : 'light');
+  }
+  window.setTheme = setTheme;
+  (function(){
+    var t = sget('mgdz_theme');
+    if(t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)
+      document.documentElement.setAttribute('data-theme', 'light');
+    else
+      document.documentElement.setAttribute('data-theme', 'dark');
+  })();
+
+  /* ===== NAV ===== */
+  function go(id){
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});
+    var el = $('s-'+id);
+    if(el) el.classList.add('on');
+    window.scrollTo(0,0);
+    refresh();
+  }
+  window.go = go;
+
+  function refresh(){
+    var b=$('badge');
+    if(devMode){ b.textContent='🛠 Dev'; b.className='badge dev'; b.hidden=false }
+    else if(profile){
+      b.textContent = profile.name;
+      b.className = 'badge' + (profile.rainbow ? ' rainbow' : '');
+      if(profile.rainbow){ b.style.background='transparent'; b.style.border='0'; }
+      else { b.style.background=''; b.style.border=''; }
+      b.hidden=false;
+    }
+    else if(sget('mgdz_mode')==='guest'){ b.textContent='👤 Гость'; b.className='badge'; b.hidden=false }
+    else b.hidden=true;
+    var hasP = !!profile;
+    if($('b-prof')) $('b-prof').hidden = !hasP && sget('mgdz_mode')!=='guest';
+    if($('b-logout')) $('b-logout').hidden = !hasP && sget('mgdz_mode')!=='guest';
+    if(hasP) $('menu-title').textContent = '📚 MakmarGDZ';
+    else if(sget('mgdz_mode')==='guest') $('menu-title').textContent = '📚 MakmarGDZ · 👤 Гость';
+    if(devMode) $('menu-title').textContent = '📚 MakmarGDZ · 🛠 Dev';
+  }
+
+  /* ===== USERS / AUTH ===== */
+  // Simple hash (local fallback)
+  function hashPass(s, salt){
+    // Offline local accounts only. Online uses server PBKDF2.
+    // Iterated SHA-256-like mix with per-user salt when provided.
+    salt = salt || 'mgdz-local-v2';
+    var str = salt + '|' + String(s) + '|mgdz-local-v2';
+    var h = 2166136261;
+    for(var r=0;r<5000;r++){
+      for(var i=0;i<str.length;i++){
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      str = 'h'+ (h>>>0).toString(16) + str.length;
+    }
+    return 'l2$' + salt + '$' + (h>>>0).toString(16);
+  }
+  function verifyLocalPass(pass, stored){
+    if(!stored) return false;
+    if(String(stored).indexOf('l2$')===0){
+      var salt = stored.split('$')[1] || 'mgdz-local-v2';
+      return hashPass(pass, salt) === stored;
+    }
+    // legacy client hash (no salt)
+    var h=0, str=String(pass);
+    for(var i=0;i<str.length;i++){ h=(h<<5)-h+str.charCodeAt(i); h|=0; }
+    return ('h'+Math.abs(h).toString(16)+str.length) === stored;
+  }
+  function getUsers(){ try{return JSON.parse(sget('mgdz_users')||'{}')}catch(e){return{}} }
+  function saveUsers(u){ sset('mgdz_users', JSON.stringify(u)) }
+  function saveProfile(){ if(profile) sset('mgdz_profile', JSON.stringify(profile)); updateLeaderboard() }
+
+  // Online API (Netlify Functions)
+  function apiBase(){
+    var conf = (window.MAKMARGDZ_API||'').replace(/\/$/,'');
+    if(conf && conf.indexOf('YOUR-SERVER')<0) return conf;
+    if(location.hostname.indexOf('netlify.app')>=0 || location.hostname.indexOf('netlify.com')>=0)
+      return location.origin + '/.netlify/functions/auth';
+    return ''; // offline / local
+  }
+  function isNoServer(e){ var m=String((e&&e.message)||e||''); return /не настроен|Failed to fetch|NetworkError|Load failed|offline|Unexpected token|JSON|HTTP (404|5\d\d)/i.test(m); }
+  var sessionPass = ''; // temporary only during login request, never persisted
+  var sessionToken = sget('mgdz_token') || '';
+  function apiCall(action, data){
+    data = data || {};
+    if(sessionToken && !data.token) data.token = sessionToken;
+    var url = apiBase();
+    if(!url) return Promise.reject(new Error('offline'));
+    return fetch(url, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(Object.assign({action: action}, data||{}))
+    }).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||('HTTP '+r.status)); return j; }); });
+  }
+  function applyServerUser(u){
+    profile = {
+      name: u.name,
+      cls: u.cls||'',
+      points: u.points||0,
+      ach: u.ach||[],
+      rainbow: !!u.rainbow,
+      admin: !!u.admin,
+      date: u.date ? new Date(u.date).toLocaleDateString('ru-RU') : '—',
+      subj: '—',
+      goal: '—'
+    };
+    saveProfile();
+  }
+
+  // Captcha
+  var captchaAns = 0;
+  var turnstileWidgetId = null;
+  function genCaptcha(){
+    captchaAns = 0;
+    window._captchaId = '';
+    window._cfToken = '';
+    var sitekey = (window.MAKMARGDZ_TURNSTILE_SITEKEY||'').trim();
+    var box = $('cf-turnstile');
+    var fb = $('captcha-fallback');
+    var hint = $('captcha-hint');
+    if(sitekey && box && window.turnstile){
+      if(fb) fb.style.display = 'none';
+      if(hint) hint.textContent = 'Cloudflare Turnstile';
+      try {
+        if(turnstileWidgetId !== null){ try{ turnstile.remove(turnstileWidgetId); }catch(e){} turnstileWidgetId = null; }
+        box.innerHTML = '';
+        turnstileWidgetId = turnstile.render(box, {
+          sitekey: sitekey,
+          theme: (document.documentElement.getAttribute('data-theme')==='light'?'light':'dark'),
+          callback: function(token){ window._cfToken = token; },
+          'expired-callback': function(){ window._cfToken = ''; },
+          'error-callback': function(){ window._cfToken = ''; toast('Капча: ошибка, обнови'); }
+        });
+      } catch(e){ fallbackMathCaptcha(); }
+    } else if(sitekey && box && !window.turnstile){
+      // script still loading
+      if(hint) hint.textContent = 'Загрузка Cloudflare…';
+      setTimeout(genCaptcha, 400);
+    } else {
+      fallbackMathCaptcha();
+    }
+  }
+  function fallbackMathCaptcha(){
+    var fb = $('captcha-fallback');
+    var box = $('cf-turnstile');
+    var hint = $('captcha-hint');
+    if(box) box.innerHTML = '';
+    if(fb) fb.style.display = 'block';
+    if(hint) hint.textContent = 'Офлайн-капча (нет ключа Turnstile или нет сети)';
+    // try server math captcha, else local
+    apiCall('captcha', {}).then(function(res){
+      if(res && res.id){
+        window._captchaId = res.id;
+        var el = $('captcha-q'); if(el) el.textContent = res.question || '?';
+      } else { throw new Error('no'); }
+    }).catch(function(){
+      var a = 1 + Math.floor(Math.random()*9);
+      var b = 1 + Math.floor(Math.random()*9);
+      captchaAns = a + b;
+      window._captchaId = '';
+      var el = $('captcha-q'); if(el) el.textContent = a + ' + ' + b + ' = ?';
+    });
+  }
+  function openReg(){
+    // Telegram-style bottom sheet registration
+    var step = 1;
+    var data = { name:'', pass:'', pass2:'', cls:'' };
+    function dots(s){
+      return '<div class="sheet-step"><i class="'+(s>=1?'on':'')+'"></i><i class="'+(s>=2?'on':'')+'"></i><i class="'+(s>=3?'on':'')+'"></i></div>';
+    }
+    function render(){
+      var h = dots(step);
+      if(step===1){
+        h += '<h3>Твой ник</h3><p class="sheet-sub">Как к тебе обращаться в MakmarGDZ. Можно буквы, цифры и _</p>'+
+          '<div class="field"><label>Имя пользователя</label><input id="sh-name" placeholder="anna_6a" value="'+esc(data.name)+'" autocomplete="username"></div>'+
+          '<div class="sheet-actions"><button class="btn primary" id="sh-next">Далее</button>'+
+          '<button class="btn ghost" id="sh-close">Отмена</button></div>';
+      } else if(step===2){
+        h += '<h3>Пароль</h3><p class="sheet-sub">Не короче 8 символов. Запомни его — восстановление простое только через админа.</p>'+
+          '<div class="field"><label>Пароль</label><input id="sh-pass" type="password" placeholder="••••••••" autocomplete="new-password"></div>'+
+          '<div class="field"><label>Ещё раз</label><input id="sh-pass2" type="password" placeholder="••••••••" autocomplete="new-password"></div>'+
+          '<div class="sheet-actions"><button class="btn primary" id="sh-next">Далее</button>'+
+          '<button class="btn ghost" id="sh-back">Назад</button></div>';
+      } else {
+        h += '<h3>Почти готово</h3><p class="sheet-sub">Класс можно указать сейчас или пропустить.</p>'+
+          '<div class="field"><label>Класс</label><input id="sh-cls" placeholder="6" value="'+esc(data.cls)+'" inputmode="numeric"></div>'+
+          '<div class="sheet-actions"><button class="btn primary" id="sh-next">Создать аккаунт</button>'+
+          '<button class="btn ghost" id="sh-back">Назад</button></div>';
+      }
+      openSheet(h);
+      setTimeout(bind, 20);
+    }
+    function bind(){
+      var n=$('sh-next'), b=$('sh-back'), c=$('sh-close');
+      if(c) c.onclick=function(){ closeSheet(); };
+      if(b) b.onclick=function(){ step--; render(); };
+      if(n) n.onclick=function(){
+        if(step===1){
+          var v=($('sh-name')&&$('sh-name').value||'').trim();
+          if(v.length<2){ toast('Ник слишком короткий','err'); return; }
+          if(!/^[a-zA-Zа-яА-ЯёЁ0-9_\-]{2,24}$/.test(v)){ toast('Только буквы, цифры, _ -','err'); return; }
+          data.name=v; step=2; render(); return;
+        }
+        if(step===2){
+          var p=$('sh-pass')&&$('sh-pass').value||'';
+          var p2=$('sh-pass2')&&$('sh-pass2').value||'';
+          if(p.length<8){ toast('Пароль минимум 8 символов','err'); return; }
+          if(p!==p2){ toast('Пароли не совпадают','err'); return; }
+          data.pass=p; data.pass2=p2; step=3; render(); return;
+        }
+        data.cls=($('sh-cls')&&$('sh-cls').value||'').trim();
+        closeSheet();
+        // fill legacy fields if present then register
+        if($('r-name')) $('r-name').value=data.name;
+        if($('r-pass')) $('r-pass').value=data.pass;
+        if($('r-pass2')) $('r-pass2').value=data.pass2;
+        if($('r-cls')) $('r-cls').value=data.cls;
+        window._regData = data;
+        register();
+      };
+      var focusId = step===1?'sh-name':(step===2?'sh-pass':'sh-cls');
+      var el=$(focusId); if(el) try{el.focus();}catch(e){}
+    }
+    render();
+  }
+  window.openReg = openReg;
+
+  function enter(){ if(window.REGX&&REGX.pending&&profile&&profile.name.toLowerCase()===REGX.pending){ profile.role=REGX.role; profile.subj=REGX.subj; profile.goal=REGX.goal; saveProfile(); REGX.pending=null; } sset('mgdz_mode', profile?'profile':'guest'); buildMenu(); go('menu'); refresh() }
+
+  function register(){
+    var rd = window._regData || {};
+    var n = (($('r-name')&&$('r-name').value)||rd.name||'').trim();
+    var p1 = (($('r-pass')&&$('r-pass').value)||rd.pass||'');
+    var p2 = (($('r-pass2')&&$('r-pass2').value)||rd.pass2||'');
+    var cls = ((($('r-cls')&&$('r-cls').value)||($('r-class')&&$('r-class').value)||rd.cls||'')).trim();
+    
+    if(!n || n.length < 2){ toast('Ник слишком короткий'); return }
+    if(!/^[a-zA-Zа-яА-ЯёЁ0-9_\-]+$/.test(n)){ toast('Ник: только буквы, цифры, _ -'); return }
+    if(p1.length < 8){ toast('Пароль минимум 8 символов','err'); return }
+    if(p1 !== p2){ toast('Пароли не совпадают'); return }
+    /* captcha temporarily disabled */
+
+    // Try online first
+    if(apiBase()){
+      toast('Регистрация онлайн…');
+      apiCall('register', { name:n, pass:p1, cls:cls })
+        .then(function(res){
+          sessionPass = '';
+          if(res.token){ sessionToken = res.token; sset('mgdz_token', res.token); }
+          sdel('mgdz_sp');
+          applyServerUser(res.user);
+          toast(res.message || 'Аккаунт создан!');
+          enter();
+        })
+        .catch(function(e){ if(isNoServer(e)){ registerLocal(n,p1,cls); } else { toast(e.message || 'Ошибка регистрации','err'); } });
+      return;
+    }
+    registerLocal(n,p1,cls);
+  }
+  function registerLocal(n,p1,cls){
+    var users = getUsers();
+    var key = n.toLowerCase();
+    if(users[key]){ toast('Такой ник уже занят'); return }
+    var isFirst = Object.keys(users).length === 0;
+    users[key] = { name:n, pass:hashPass(p1, key), cls:cls||'', points:10, ach:[], rainbow:false, admin:isFirst, date:new Date().toISOString() };
+    saveUsers(users);
+    profile = { name:n, cls:cls||'', points:10, ach:[], rainbow:false, admin:isFirst, date:new Date().toLocaleDateString('ru-RU'), subj:'—', goal:'—' };
+    saveProfile();
+    unlockAch('first_login');
+    toast(isFirst ? 'Аккаунт создан! Ты админ 👑 (локально)' : 'Аккаунт создан! (локально)');
+    enter();
+  }
+
+  function loginPass(){
+    var n = ($('l-name').value||'').trim();
+    var p = ($('l-pass').value||'');
+    if(!n||!p){ toast('Введи ник и пароль'); return }
+
+    if(apiBase()){
+      toast('Вход…');
+      apiCall('login', { name:n, pass:p })
+        .then(function(res){
+          sessionPass = '';
+          if(res.token){ sessionToken = res.token; sset('mgdz_token', res.token); }
+          sdel('mgdz_sp');
+          applyServerUser(res.user);
+          toast('С возвращением, '+res.user.name+'!');
+          enter();
+        })
+        .catch(function(e){ if(isNoServer(e)){ loginLocal(n,p); } else { toast(e.message || 'Ошибка входа'); } });
+      return;
+    }
+    loginLocal(n,p);
+  }
+  function loginLocal(n,p){
+    var users = getUsers();
+    var u = users[n.toLowerCase()];
+    if(!u || !verifyLocalPass(p, u.pass)){ toast('Неверный ник или пароль'); return }
+    sessionPass=''; sdel('mgdz_sp');
+    profile = { name:u.name, cls:u.cls||'', points:u.points||0, ach:u.ach||[], rainbow:!!u.rainbow, admin:!!u.admin, date:u.date?new Date(u.date).toLocaleDateString('ru-RU'):'—', subj:'—', goal:'—' };
+    sessionPass = p;
+    saveProfile();
+    toast('С возвращением, '+u.name+'!');
+    enter();
+  }
+
+  function guest(){ profile=null; enter() }
+
+  function login(){ // legacy code login
+    var code=$('l-code').value;
+    if(code.indexOf('MAKMARGDZ-PROFILE')<0){ toast('Код не подходит'); return }
+    function get(k){ var m=code.match(new RegExp(k+':[ \\t]*(.+)','i')); return m?m[1].trim().slice(0,100):'' }
+    profile={name:get('Имя')||'Ученик',cls:get('Класс')||'?',subj:get('Предметы')||'—',goal:get('Цель')||'—',points:0,ach:[],rainbow:false,admin:false,date:get('Дата')||new Date().toLocaleDateString('ru-RU')};
+    sset('mgdz_profile',JSON.stringify(profile)); enter();
+  }
+
+  function logout(){ var tok=sessionToken||sget('mgdz_token'); if(tok){ try{apiCall('logout',{token:tok})}catch(e){} } profile=null; sessionToken=''; sessionPass=''; sdel('mgdz_profile'); sdel('mgdz_mode'); sdel('mgdz_token'); sdel('mgdz_sp'); go('start') }
+  window.register=register; window.guest=guest; window.login=login; window.loginPass=loginPass; window.logout=logout;
+
+  /* ===== POINTS & ACHIEVEMENTS ===== */
+  var ACH_DEF = [
+    {id:'first_login', title:'Первый вход', desc:'Создал аккаунт', icon:'🎉', pts:10},
+    {id:'gdz10', title:'Искатель', desc:'Открыл ГДЗ 10 раз', icon:'📘', pts:25},
+    {id:'quiz5', title:'Викторина ×5', desc:'Сыграл в викторину 5 раз', icon:'🧠', pts:30},
+    {id:'sudoku', title:'Судоку', desc:'Решил судоку', icon:'🔢', pts:20},
+    {id:'diary', title:'Организатор', desc:'Добавил задание в дневник', icon:'📅', pts:15},
+    {id:'points100', title:'Сотня', desc:'Набрал 100 очков', icon:'💯', pts:0},
+    {id:'points500', title:'Полтысячи', desc:'Набрал 500 очков', icon:'🏆', pts:0},
+    {id:'rainbow', title:'Радуга', desc:'Получил радужный ник', icon:'🌈', pts:50}
+  ];
+
+  function addPoints(n, reason){
+    if(!profile) return;
+    profile.points = (profile.points||0) + n;
+    var users = getUsers();
+    var key = profile.name.toLowerCase();
+    if(users[key]){ users[key].points = profile.points; saveUsers(users); }
+    saveProfile();
+    checkAchievements();
+    if(reason) toast('+' + n + ' очков' + (reason ? ': '+reason : ''));
+    // online sync
+    if(apiBase() && profile){
+      apiCall('addPoints', { name: profile.name, pass: (sessionPass||sget('mgdz_sp')||''), points: n }).then(function(res){
+        if(res.user) applyServerUser(res.user);
+      }).catch(function(){});
+    }
+  }
+
+  function unlockAch(id){
+    if(!profile) return;
+    profile.ach = profile.ach || [];
+    if(profile.ach.indexOf(id) >= 0) return;
+    var def = ACH_DEF.find(function(a){return a.id===id});
+    if(!def) return;
+    profile.ach.push(id);
+    if(def.pts) profile.points = (profile.points||0) + def.pts;
+    var users = getUsers();
+    var key = profile.name.toLowerCase();
+    if(users[key]){ users[key].ach = profile.ach; users[key].points = profile.points; saveUsers(users); }
+    saveProfile();
+    toast('🏅 Достижение: ' + def.title);
+    if(apiBase() && profile){
+      apiCall('addPoints', { name: profile.name, pass: (sessionPass||sget('mgdz_sp')||''), points: def.pts||0, ach: id }).then(function(res){
+        if(res.user) applyServerUser(res.user);
+      }).catch(function(){});
+    }
+  }
+
+  function checkAchievements(){
+    if(!profile) return;
+    if((profile.points||0) >= 100) unlockAch('points100');
+    if((profile.points||0) >= 500) unlockAch('points500');
+    if(profile.rainbow) unlockAch('rainbow');
+  }
+
+  function renderAchievements(){
+    if(!$('ach-list')) return;
+    var unlocked = (profile && profile.ach) || [];
+    $('ach-summary').textContent = profile ? (profile.name + ' · ' + (profile.points||0) + ' очков · ' + unlocked.length + '/' + ACH_DEF.length) : 'Войди, чтобы видеть достижения';
+    var html = '';
+    ACH_DEF.forEach(function(a){
+      var ok = unlocked.indexOf(a.id) >= 0;
+      html += '<div class="ach'+(ok?'':' locked')+'"><div class="ach-icon">'+(ok?a.icon:'🔒')+'</div><div><b>'+esc(a.title)+'</b><br><span class="tiny">'+esc(a.desc)+'</span>'+(a.pts?' <span class="ach-pts">+'+a.pts+'</span>':'')+'</div></div>';
+    });
+    $('ach-list').innerHTML = html;
+  }
+
+  function updateLeaderboard(){
+    var users = getUsers();
+    var list = Object.keys(users).map(function(k){ return users[k]; });
+    list.sort(function(a,b){ return (b.points||0) - (a.points||0); });
+    sset('mgdz_lb', JSON.stringify(list.slice(0,50)));
+  }
+
+  function renderLeaderboard(){
+    if(!$('lb-list')) return;
+    $('lb-list').innerHTML = '<p class="muted">Загрузка…</p>';
+    function paint(list){
+      if(!list || !list.length){ $('lb-list').innerHTML = '<p class="muted">Пока никого нет. Зарегистрируйся первым!</p>'; return; }
+      var html = '';
+      list.forEach(function(u,i){
+        var rankCls = i===0?'gold':(i===1?'silver':(i===2?'bronze':''));
+        var nameHtml = u.rainbow ? '<span class="rainbow">'+esc(u.name)+'</span>' : esc(u.name);
+        if(u.admin) nameHtml += ' 👑';
+        html += '<div class="lb-row"><div class="lb-rank '+rankCls+'">'+(i+1)+'</div><div style="flex:1">'+nameHtml+'</div><div><b>'+(u.points||0)+'</b> <span class="tiny">очк.</span></div></div>';
+      });
+      $('lb-list').innerHTML = html;
+    }
+    if(apiBase()){
+      apiCall('leaderboard', {})
+        .then(function(res){ paint(res.list||[]); })
+        .catch(function(){
+          updateLeaderboard();
+          try{ paint(JSON.parse(sget('mgdz_lb')||'[]')); }catch(e){ paint([]); }
+        });
+    } else {
+      updateLeaderboard();
+      try{ paint(JSON.parse(sget('mgdz_lb')||'[]')); }catch(e){ paint([]); }
+    }
+  }
+
+  // Hook go() to render special screens
+  var _go = go;
+  go = function(id){
+    _go(id);
+    if(id==='achievements') renderAchievements();
+    if(id==='leaderboard') renderLeaderboard();
+    if(id==='profile') renderProfile();
+  };
+  window.go = go;
+
+  function renderProfile(){
+    if(!profile || !$('p-info')) return;
+    var nameHtml = profile.rainbow ? '<span class="rainbow" style="font-size:1.3rem">'+esc(profile.name)+'</span>' : '<b style="font-size:1.2rem">'+esc(profile.name)+'</b>';
+    $('p-info').innerHTML = nameHtml +
+      (profile.admin ? ' <span class="badge dev">Админ</span>' : '') +
+      '<br><span class="muted">Класс: '+esc(profile.cls||'—')+' · '+esc(profile.date||'')+'</span>' +
+      '<br><b>'+(profile.points||0)+'</b> очков · достижений: '+((profile.ach||[]).length);
+    var ap = $('admin-panel');
+    if(ap) ap.hidden = !profile.admin;
+  }
+
+  /* ===== ADMIN ===== */
+  function adminGiveRainbow(){
+    if(!profile || !profile.admin){ toast('Нет прав'); return; }
+    var nick = ($('adm-nick').value||'').trim();
+    if(!nick){ toast('Укажи ник'); return; }
+    var pass = sessionToken || sget('mgdz_token') || '';
+    if(apiBase() && pass){
+      apiCall('admin', { adminName: profile.name, adminPass: pass, target: nick, cmd: 'rainbow' })
+        .then(function(res){ toast('🌈 Радужный ник выдан: ' + res.user.name); if(res.user.name===profile.name) applyServerUser(res.user); renderProfile(); })
+        .catch(function(e){ toast(isNoServer(e)?'Админ-функции доступны только онлайн':(e.message||'Ошибка')); });
+      return;
+    }
+    var users = getUsers();
+    var key = nick.toLowerCase();
+    if(!users[key]){ toast('Пользователь не найден'); return; }
+    users[key].rainbow = true;
+    saveUsers(users);
+    if(profile.name.toLowerCase() === key){ profile.rainbow = true; saveProfile(); }
+    unlockAch('rainbow');
+    toast('🌈 Радужный ник выдан: ' + users[key].name);
+    renderProfile();
+  }
+  function adminRevokeRainbow(){
+    if(!profile || !profile.admin) return;
+    var nick = ($('adm-nick').value||'').trim();
+    if(!nick) return;
+    var pass = sessionToken || sget('mgdz_token') || '';
+    if(apiBase() && pass){
+      apiCall('admin', { adminName: profile.name, adminPass: pass, target: nick, cmd: 'unrainbow' })
+        .then(function(res){ toast('Радуга снята'); if(res.user.name===profile.name) applyServerUser(res.user); renderProfile(); })
+        .catch(function(e){ toast(isNoServer(e)?'Админ-функции доступны только онлайн':(e.message||'Ошибка')); });
+      return;
+    }
+    var users = getUsers();
+    var key = nick.toLowerCase();
+    if(!users[key]){ toast('Не найден'); return; }
+    users[key].rainbow = false;
+    saveUsers(users);
+    if(profile.name.toLowerCase() === key){ profile.rainbow = false; saveProfile(); }
+    toast('Радуга снята');
+    renderProfile();
+  }
+  function adminAddPoints(){
+    if(!profile || !profile.admin) return;
+    var nick = ($('adm-nick').value||'').trim();
+    if(!nick){ toast('Укажи ник'); return; }
+    var pass = sessionToken || sget('mgdz_token') || '';
+    if(apiBase() && pass){
+      apiCall('admin', { adminName: profile.name, adminPass: pass, target: nick, cmd: 'points', points: 100 })
+        .then(function(res){ toast('+100 очков для ' + res.user.name); if(res.user.name===profile.name) applyServerUser(res.user); })
+        .catch(function(e){ toast(isNoServer(e)?'Админ-функции доступны только онлайн':(e.message||'Ошибка')); });
+      return;
+    }
+    var users = getUsers();
+    var key = nick.toLowerCase();
+    if(!users[key]){ toast('Не найден'); return; }
+    users[key].points = (users[key].points||0) + 100;
+    saveUsers(users);
+    if(profile.name.toLowerCase() === key){ profile.points = users[key].points; saveProfile(); }
+    toast('+100 очков для ' + users[key].name);
+  }
+  window.adminGiveRainbow = adminGiveRainbow;
+  window.adminRevokeRainbow = adminRevokeRainbow;
+  window.adminAddPoints = adminAddPoints;
+  window.MGX={$:$,esc:esc,toast:toast,base:apiBase,profile:function(){return profile},pass:function(){return ''},token:function(){return sessionToken||sget('mgdz_token')||''},apass:function(){return sessionToken||sget('mgdz_token')||''},m6:function(){return window.MATH6}};
+
+  /* ===== MENU ===== */
+  var cats = {
+    1:{ic:'📖',t:'Для ученика',s:'ГДЗ, конспекты, тесты',i:[
+      {t:'ГДЗ',go:'gdz'},{t:'Пересказ',fn:'retell'},{t:'Проверка сочинения',fn:'essay'},
+      {t:'Шпаргалки',go:'cheat',mode:'cheat'},{t:'Конспект',go:'cheat',mode:'konspekt'},
+      {t:'Генератор заданий',fn:'genTasks'},{t:'Разборы и решения',fn:'razbor'},
+      {t:'Тесты ЕГЭ/ОГЭ',fn:'ege'},{t:'Сочинение ЕГЭ',fn:'egeEssay'},
+      {t:'Формулы',go:'formulas'},{t:'Словарь',fn:'dict'},{t:'Хронология',fn:'chrono'},
+      {t:'География',go:'geo'},{t:'Таблица Менделеева',go:'periodic'},
+      {t:'Неправильные глаголы',go:'irr'},{t:'Калькулятор',go:'calc'},
+      {t:'Карточки',go:'cards'},{t:'Дневник',go:'diary',needP:1},
+      {t:'Генератор картинок',fn:'iso'},{t:'ГДЗ по фото дневника',fn:'photoGdz'}
+    ]},
+    2:{ic:'👩‍🏫',t:'Для учителя',s:'Планы, КР, тесты',i:[
+      {t:'План урока',fn:'lessonPlan'},{t:'Контрольная работа',fn:'kr'},
+      {t:'Тест',fn:'teacherTest'},{t:'Характеристика ученика',fn:'harakter'},
+      {t:'Родительское собрание',fn:'parentMeet'},{t:'Презентация к уроку',fn:'presentation'},
+      {t:'Табло класса',fn:'tablo'},{t:'Планировщик',fn:'planner'},
+      {t:'Оценки',fn:'grades'},{t:'Анализ ошибок',fn:'errAnalysis'}
+    ]},
+    3:{ic:'🎮',t:'Игровые',s:'Квесты, дуэли, викторины',i:[
+      {t:'Игра в слова',go:'words'},
+      {t:'Викторина',go:'quiz'},{t:'Судоку',go:'sudoku'},
+      {t:'Квесты',fn:'quest'},{t:'Дуэли',fn:'duel'},
+      {t:'Кроссворды',fn:'crossword'}
+    ]},
+    4:{ic:'🛠',t:'Технические',s:'Профиль, бэкап',i:[
+      {t:'Профиль',fn:'openProfile'},{t:'Резервная копия',fn:'backup'},
+      {t:'Восстановление',go:'login'},{t:'Дополнение промпта',fn:'addPrompt'},
+      {t:'Мультиязычность',fn:'lang'}
+    ]},
+    5:{ic:'🧠',t:'Умные',s:'Анализ, прогнозы',i:[
+      {t:'Анализ ошибок',fn:'errAnalysis'},{t:'Карточки',go:'cards'},
+      {t:'Умный дневник',go:'diary',needP:1},{t:'Персональные советы',fn:'advice',needP:1}
+    ]},
+    6:{ic:'🌐',t:'Сеть ГДЗ',s:'Чаты, @username, фото',i:[
+      {t:'Сеть ГДЗ',fn:'social'},{t:'Мессенджер',fn:'messenger',needP:1},
+      {t:'ГДЗ от пользователей',fn:'usergdz'},{t:'Найти по MGDZ',fn:'findmgdz'}
+    ]},
+    8:{ic:'🔐',t:'Скрытые',s:'Секретные режимы',i:[{t:'Секретные режимы',fn:'secret'},{t:'Локальная админ-панель',fn:'localadmin'}]},
+    7:{ic:'📋',t:'Общие',s:'Профиль и история',i:[
+      {t:'Профиль',fn:'openProfile'},{t:'Достижения',go:'achievements',needP:1},{t:'Таблица лидеров',go:'leaderboard'},
+      {t:'История',fn:'history'},{t:'Обновления',fn:'updates'}
+    ]}
+  };
+
+  function buildMenu(){
+    var g=$('tools'); g.innerHTML='';
+    Object.keys(cats).forEach(function(k){
+      var c=cats[k];
+      var d=document.createElement('button'); d.className='mi';
+      d.innerHTML='<div class="ic">'+c.ic+'</div><b>'+c.t+'</b><span>'+c.s+'</span>';
+      d.onclick=function(){ openCat(k) };
+      g.appendChild(d);
+    });
+  }
+
+  function openCat(k){
+    var c=cats[k];
+    $('cat-title').textContent=c.ic+' '+c.t;
+    $('cat-sub').textContent=c.s;
+    var b=$('cat-btns'); b.innerHTML='';
+    c.i.forEach(function(item,i){
+      var btn=document.createElement('button'); btn.className='btn';
+      var lock=item.needP && !profile;
+      btn.innerHTML='<span class="num">'+(i+1)+'</span>'+item.t+(lock?' <span class="soon">нужен профиль</span>':'');
+      btn.onclick=function(){
+        if(lock){ toast('Нужен профиль. Зарегистрируйся!'); return }
+        if(item.go==='cheat'){ $('cheat-title').textContent=item.mode==='cheat'?'📝 Шпаргалка':'📒 Конспект'; go('cheat'); return }
+        if(item.go){ if(item.go==='diary') openDiary(); else if(item.go==='formulas') openFormulas(); else if(item.go==='periodic') openPeriodic(); else if(item.go==='cards'){go('cards');loadCards()} else if(item.go==='quiz'){go('quiz');$('quiz-start').classList.remove('hidden');$('quiz-play').classList.add('hidden');$('quiz-end').classList.add('hidden')} else if(item.go==='sudoku'){go('sudoku');genSudoku()} else if(item.go==='words'){go('words');wordsStart()} else if(item.go==='irr'){go('irr');renderIrr()} else if(item.go==='geo'){go('geo');geoTab(null,'cap')} else go(item.go); return }
+        if(item.fn==='openProfile'){ openProfile(); return }
+        if(item.fn==='social'){ if(window.Social) Social.openNetwork(); return }
+        if(item.fn==='messenger'){ if(window.Social) Social.openMessenger(); return }
+        if(item.fn==='usergdz'){ if(window.Social) Social.openUserGdz(); return }
+        if(item.fn==='findmgdz'){ if(window.Social) Social.openFind(); return }
+        if(item.fn==='localadmin'){ if(window.LocalAdmin) LocalAdmin.open(); return }
+        runTool(item);
+      };
+      b.appendChild(btn);
+    });
+    go('cat');
+  }
+
+  /* ===== TOOLS (template generators) ===== */
+  function runTool(item){
+    var title=item.t;
+    var body='', desc='';
+    var out='';
+    switch(item.fn){
+      case 'retell':
+        desc='Краткий / средний / подробный пересказ по теме.';
+        body='<div class="field"><label>Произведение или тема</label><input id="t-in" placeholder="Дубровский / §12 История 8"></div>'+
+          '<div class="field"><label>Вид</label><select id="t-type"><option value="short">Краткий</option><option value="mid">Средний</option><option value="full">Подробный</option><option value="board">Для ответа у доски</option></select></div>'+
+          '<button class="btn primary" id="t-go">Сделать пересказ</button>';
+        break;
+      case 'essay':
+        desc='Проверка сочинения: ошибки, оценка, рекомендации.';
+        body='<div class="field"><label>Текст сочинения</label><textarea id="t-in" rows="6" placeholder="Вставь текст…"></textarea></div>'+
+          '<button class="btn primary" id="t-go">Проверить</button>';
+        break;
+      case 'genTasks':
+        desc='10 задач с ответами по теме.';
+        body='<div class="field"><label>Предмет и класс</label><input id="t-in" placeholder="Алгебра 8"></div>'+
+          '<div class="field"><label>Тема</label><input id="t-theme" placeholder="Квадратные уравнения"></div>'+
+          '<button class="btn primary" id="t-go">Сгенерировать</button>';
+        break;
+      case 'razbor':
+        desc='Разбор темы с примерами.';
+        body='<div class="field"><label>Тема</label><input id="t-in" placeholder="Теорема Пифагора"></div>'+
+          '<button class="btn primary" id="t-go">Разобрать</button>';
+        break;
+      case 'ege':
+        desc='Тренировочные вопросы в стиле ОГЭ/ЕГЭ (не официальные КИМ).';
+        body='<div class="field"><label>Предмет</label><select id="t-in"><option>Математика</option><option>Русский язык</option><option>Обществознание</option><option>История</option><option>Физика</option></select></div>'+
+          '<button class="btn primary" id="t-go">Получить вариант</button>';
+        break;
+      case 'egeEssay':
+        desc='Шаблон и критерии сочинения ЕГЭ.';
+        body='<div class="field"><label>Тип</label><select id="t-in"><option>Сочинение по русскому (ЕГЭ)</option><option>Эссе по обществу</option><option>Историческое сочинение</option></select></div>'+
+          '<button class="btn primary" id="t-go">Показать шаблон</button>';
+        break;
+      case 'dict':
+        desc='Термины по предметам.';
+        body='<div class="field"><label>Термин или предмет</label><input id="t-in" placeholder="диссимиляция / биология"></div>'+
+          '<button class="btn primary" id="t-go">Найти</button>';
+        break;
+      case 'chrono':
+        desc='Даты и события.';
+        body='<div class="field"><label>Период или событие</label><input id="t-in" placeholder="1812 / Куликовская битва"></div>'+
+          '<button class="btn primary" id="t-go">Показать</button>';
+        break;
+      case 'iso':
+        desc='Описание для генератора изображений (ИЗО).';
+        body='<div class="field"><label>Что нарисовать</label><input id="t-in" placeholder="Осенний пейзаж с берёзами"></div>'+
+          '<button class="btn primary" id="t-go">Сделать промпт</button>';
+        break;
+      case 'photoGdz':
+        desc='В этой веб-версии загрузи текст заданий из дневника вручную — распознавание фото недоступно без сервера.';
+        body='<div class="field"><label>Задания из дневника (по одному на строку)</label><textarea id="t-in" rows="5" placeholder="Алгебра №145&#10;Русский упр.67"></textarea></div>'+
+          '<button class="btn primary" id="t-go">Разобрать</button>';
+        break;
+      case 'lessonPlan':
+        desc='План урока.';
+        body='<div class="field"><label>Предмет, класс, тема</label><input id="t-in" placeholder="Физика 7, Давление"></div>'+
+          '<button class="btn primary" id="t-go">Составить план</button>';
+        break;
+      case 'kr':
+        desc='Контрольная работа (10 заданий).';
+        body='<div class="field"><label>Предмет и тема</label><input id="t-in" placeholder="Алгебра 8, Квадратные уравнения"></div>'+
+          '<button class="btn primary" id="t-go">Составить КР</button>';
+        break;
+      case 'teacherTest':
+        desc='Тест с вариантами ответов.';
+        body='<div class="field"><label>Предмет и тема</label><input id="t-in" placeholder="История 8, Отечественная война 1812"></div>'+
+          '<button class="btn primary" id="t-go">Составить тест</button>';
+        break;
+      case 'harakter':
+        desc='Шаблон характеристики.';
+        body='<div class="field"><label>Имя ученика, класс</label><input id="t-in" placeholder="Иванов И.И., 8А"></div>'+
+          '<button class="btn primary" id="t-go">Сгенерировать</button>';
+        break;
+      case 'parentMeet':
+        desc='План родительского собрания.';
+        body='<div class="field"><label>Тема собрания</label><input id="t-in" placeholder="Итоги четверти"></div>'+
+          '<button class="btn primary" id="t-go">Составить план</button>';
+        break;
+      case 'presentation':
+        desc='Структура презентации.';
+        body='<div class="field"><label>Тема урока</label><input id="t-in" placeholder="Клеточное строение"></div>'+
+          '<button class="btn primary" id="t-go">Структура слайдов</button>';
+        break;
+      case 'tablo':
+        desc='Табло класса (локально).';
+        body='<div class="field"><label>Список учеников (через запятую)</label><textarea id="t-in" rows="3" placeholder="Аня, Боря, Вася"></textarea></div>'+
+          '<button class="btn primary" id="t-go">Создать табло</button>';
+        break;
+      case 'planner':
+        desc='Планировщик дел.';
+        body='<div class="field"><label>Список дел</label><textarea id="t-in" rows="4" placeholder="Проверить тетради&#10;Подготовить КР"></textarea></div>'+
+          '<button class="btn primary" id="t-go">Распределить</button>';
+        break;
+      case 'grades':
+        desc='Подсчёт среднего балла.';
+        body='<div class="field"><label>Оценки через пробел</label><input id="t-in" placeholder="5 4 5 3 4 5"></div>'+
+          '<button class="btn primary" id="t-go">Посчитать</button>';
+        break;
+      case 'errAnalysis':
+        desc='Типичные ошибки и как их избежать.';
+        body='<div class="field"><label>Предмет / тема</label><input id="t-in" placeholder="Алгебра, дроби"></div>'+
+          '<button class="btn primary" id="t-go">Анализ</button>';
+        break;
+      case 'quest':
+        desc='Учебный квест — цепочка заданий.';
+        body='<div class="field"><label>Тема квеста</label><input id="t-in" placeholder="Древний Египет"></div>'+
+          '<button class="btn primary" id="t-go">Начать квест</button>';
+        break;
+      case 'duel':
+        desc='Дуэль знаний с ботом.';
+        body='<div class="field"><label>Предмет</label><select id="t-in"><option>Математика</option><option>Русский</option><option>История</option><option>География</option></select></div>'+
+          '<button class="btn primary" id="t-go">Вызвать на дуэль</button>';
+        break;
+      case 'crossword':
+        desc='Кроссворд по теме (текстовый).';
+        body='<div class="field"><label>Тема</label><input id="t-in" placeholder="Части речи"></div>'+
+          '<button class="btn primary" id="t-go">Сгенерировать</button>';
+        break;
+      case 'backup':
+        openProfile(); showCode(); return;
+      case 'addPrompt':
+        desc='Добавить текст в логику (только в этой сессии).';
+        body='<div class="field"><label>Текст дополнения</label><textarea id="t-in" rows="4"></textarea></div>'+
+          '<button class="btn primary" id="t-go">Добавить</button>';
+        break;
+      case 'lang':
+        desc='Язык интерфейса.';
+        body='<button class="btn" onclick="toast(\'Русский уже активен\')">Русский</button>'+
+          '<button class="btn" onclick="toast(\'English — скоро\')">English</button>'+
+          '<button class="btn" onclick="toast(\'Қазақша — скоро\')">Қазақша</button>';
+        break;
+      case 'advice':
+        desc='Персональные советы на основе профиля.';
+        body='<button class="btn primary" id="t-go">Получить советы</button>';
+        break;
+      case 'secret':
+        desc='Введи код секретного режима.';
+        body='<div class="field"><label>Код</label><input id="t-in" placeholder="••••••••"></div>'+
+          '<button class="btn primary" id="t-go">Проверить</button>';
+        break;
+      case 'history':
+        desc='История действий в этой сессии.';
+        body='<p class="muted">История хранится только в рамках текущего сеанса браузера.</p>';
+        out='<div class="ans-box">Пока нет записей. Используй функции — они появятся здесь.</div>';
+        break;
+      case 'updates':
+        desc='Что нового.';
+        out='<div class="ans-box"><b>MakmarGDZ Web</b><br>• Полное меню из промпта<br>• ГДЗ Математика 6 (локально)<br>• Поиск ГДЗ со ссылками<br>• Калькулятор, формулы, таблица Менделеева<br>• Карточки, викторина, судоку<br>• Умный дневник<br>• Профиль и коды<br>• Тёмная тема</div>';
+        break;
+      default:
+        desc='Функция в разработке.';
+        out='<div class="ans-box">Эта функция пока в виде заглушки. Основные инструменты уже работают.</div>';
+    }
+    $('tool-title').textContent=title;
+    $('tool-desc').textContent=desc;
+    $('tool-body').innerHTML=body;
+    $('tool-out').innerHTML=out;
+    $('tool-back').onclick=function(){ go('cat') };
+    go('tool');
+
+    var goBtn=$('t-go');
+    if(goBtn) goBtn.onclick=function(){ handleTool(item.fn) };
+  }
+
+  function handleTool(fn){
+    if(window.MGAI && MGAI.tool(fn)) return;
+    var v=($('t-in')||{}).value||'';
+    var out=$('tool-out');
+    var r='';
+    switch(fn){
+      case 'retell':
+        var typ=$('t-type').value;
+        if(!v.trim()){toast('Укажи тему');return}
+        r='<div class="result"><b>Пересказ:</b> '+esc(v)+'<br><span class="tiny">Вид: '+typ+'</span><div class="ans-box" style="margin-top:10px">';
+        if(typ==='short') r+='Кратко: ключевые события и идея произведения/параграфа «'+esc(v)+'». Главные герои, конфликт, развязка — в 3–5 предложениях.';
+        else if(typ==='mid') r+='<b>Главное:</b><br>1. Введение / завязка<br>2. Развитие действия<br>3. Кульминация<br>4. Развязка<br>5. Идея / вывод';
+        else if(typ==='board') r+='Для ответа у доски:<br>• Назвать автора и название<br>• 2–3 предложения о сюжете<br>• Главный конфликт<br>• Чем заканчивается<br>• Своя оценка (1 фраза)';
+        else r+='Подробный пересказ по абзацам. Разбей исходный текст на смысловые части и перескажи каждую своими словами, сохраняя хронологию.';
+        r+='</div><p class="tiny">⚠️ Это шаблон. Для точного пересказа вставь текст параграфа или уточни главу.</p></div>';
+        break;
+      case 'essay':
+        if(!v.trim()){toast('Вставь текст');return}
+        var words=v.trim().split(/\s+/).length;
+        var score=words>100?4:words>50?3:2;
+        r='<div class="result"><b>Проверка сочинения</b><div class="ans-box">Объём: ~'+words+' слов<br>Ориентировочная оценка: <b>'+score+'</b> / 5<br><br><b>Рекомендации:</b><br>• Проверь орфографию и пунктуацию<br>• Есть ли тезис и вывод<br>• Приведи аргументы с примерами<br>• Избегай повторов</div></div>';
+        break;
+      case 'genTasks':
+        var th=($('t-theme')||{}).value||'тема';
+        r='<div class="result"><b>10 заданий:</b> '+esc(v)+' — '+esc(th)+'<div class="ans-box">';
+        for(var i=1;i<=10;i++) r+=i+'. Задание по теме «'+esc(th)+'» (вариант '+i+'). Ответ: …<br>';
+        r+='</div><p class="tiny">Шаблоны. Для реальных задач используй учебник или ГДЗ.</p></div>';
+        break;
+      case 'razbor':
+        if(!v.trim()){toast('Укажи тему');return}
+        r='<div class="result"><b>Разбор:</b> '+esc(v)+'<div class="ans-box"><b>1. Определение / формулировка</b><br>Кратко сформулируй правило или теорему.<br><br><b>2. Когда применяется</b><br>Условия и ограничения.<br><br><b>3. Пример</b><br>Реши 1–2 типовые задачи по шагам.<br><br><b>4. Частые ошибки</b><br>На что обратить внимание.</div></div>';
+        break;
+      case 'ege':
+        r='<div class="result"><b>Тренировочный вариант:</b> '+esc(v)+'<div class="ans-box">';
+        for(var i=1;i<=5;i++) r+='<b>Вопрос '+i+'.</b> Типовое задание по предмету «'+esc(v)+'». Выбери верный ответ.<br>А) … Б) … В) … Г) …<br><br>';
+        r+='</div><p class="tiny">Не официальные КИМ. Для реальной подготовки используй ФИПИ.</p></div>';
+        break;
+      case 'egeEssay':
+        r='<div class="result"><b>'+esc(v)+'</b><div class="ans-box"><b>Структура:</b><br>1. Вступление (тезис)<br>2. Аргумент 1 + пример<br>3. Аргумент 2 + пример<br>4. Вывод<br><br><b>Критерии:</b> соответствие теме, аргументация, композиция, грамотность.<br>Объём: ориентируйся на требования текущего года.</div></div>';
+        break;
+      case 'dict':
+        if(!v.trim()){toast('Введи термин');return}
+        var dw = v.trim().toLowerCase().replace(/ё/g,'е');
+        var inDict = false;
+        if(window.WORDS_RU){
+          if(!window._WORDS_SET){
+            window._WORDS_SET = {};
+            for(var di=0;di<window.WORDS_RU.length;di++) window._WORDS_SET[window.WORDS_RU[di].toLowerCase().replace(/ё/g,'е')]=1;
+          }
+          inDict = !!window._WORDS_SET[dw];
+        }
+        var similar = [];
+        if(window.WORDS_RU && dw.length>=2){
+          for(var di=0;di<window.WORDS_RU.length && similar.length<8;di++){
+            var ww = window.WORDS_RU[di];
+            if(ww.indexOf(dw)===0 || (dw.length>=3 && ww.indexOf(dw)>=0)) similar.push(ww);
+          }
+        }
+        r='<div class="result"><b>Словарь:</b> '+esc(v)+
+          '<div class="ans-box">'+(inDict?'✅ Есть в игровом словаре.':'⚠️ В игровом словаре не найдено.')+
+          (similar.length?'<br><br>Похожие: '+similar.map(esc).join(', '):'')+
+          '</div><div class="links">'+
+          '<a href="https://ru.wikipedia.org/wiki/'+encodeURIComponent(v.trim())+'" target="_blank" rel="noopener">📖 Википедия</a><br>'+
+          '<a href="https://yandex.ru/search/?text='+encodeURIComponent(v.trim()+' значение определение')+'" target="_blank" rel="noopener">🔎 Яндекс: значение</a>'+
+          '</div></div>';
+        break;
+      case 'chrono':
+        if(!v.trim()){toast('Укажи период');return}
+        r='<div class="result"><b>Хронология:</b> '+esc(v)+'<div class="ans-box">Ключевые даты и события, связанные с «'+esc(v)+'». Проверь по учебнику истории для точных формулировок и дат.</div></div>';
+        break;
+      case 'iso':
+        if(!v.trim()){toast('Опиши, что нарисовать');return}
+        r='<div class="result"><b>Промпт для генератора:</b><pre>'+esc(v)+', school art style, clean composition, bright colors, educational illustration</pre><p class="tiny">Скопируй в любой ИИ-генератор изображений.</p></div>';
+        break;
+      case 'photoGdz':
+        if(!v.trim()){toast('Вставь задания');return}
+        var lines=v.trim().split('\n').filter(Boolean);
+        r='<div class="result"><b>📚 ГДЗ по дневнику</b>';
+        lines.forEach(function(l,i){
+          r+='<div class="list-item"><h4>'+(i+1)+'. '+esc(l)+'</h4><p class="tiny">Открой «ГДЗ → Поиск» и введи предмет + номер. Или используй быстрый поиск ниже.</p></div>';
+        });
+        r+='</div>';
+        break;
+      case 'lessonPlan':
+        if(!v.trim()){toast('Укажи тему');return}
+        r='<div class="result"><b>План урока:</b> '+esc(v)+'<div class="ans-box"><b>Цели:</b> образовательная, развивающая, воспитательная.<br><br><b>Этапы:</b><br>1. Оргмомент (2 мин)<br>2. Актуализация (5 мин)<br>3. Изучение нового (15 мин)<br>4. Закрепление (10 мин)<br>5. Рефлексия + Д/З (3 мин)<br><br><b>Д/З:</b> параграф + упражнения.</div></div>';
+        break;
+      case 'kr':
+        if(!v.trim()){toast('Укажи тему');return}
+        r='<div class="result"><b>КР:</b> '+esc(v)+'<div class="ans-box">';
+        for(var i=1;i<=10;i++) r+=i+'. Задание уровня '+(i<=4?'базового':i<=8?'среднего':'повышенного')+'.<br>';
+        r+='</div></div>';
+        break;
+      case 'teacherTest':
+        if(!v.trim()){toast('Укажи тему');return}
+        r='<div class="result"><b>Тест:</b> '+esc(v)+'<div class="ans-box">';
+        for(var i=1;i<=8;i++) r+='<b>'+i+'.</b> Вопрос по теме…<br>А) Б) В) Г)<br><br>';
+        r+='</div></div>';
+        break;
+      case 'harakter':
+        if(!v.trim()){toast('Укажи ученика');return}
+        r='<div class="result"><b>Характеристика</b><div class="ans-box">Учащийся '+esc(v)+' за период обучения проявил(а) себя как… Отношение к учёбе: … Поведение: … Участие в жизни класса: … Рекомендации: …</div></div>';
+        break;
+      case 'parentMeet':
+        if(!v.trim()){toast('Укажи тему');return}
+        r='<div class="result"><b>Родительское собрание:</b> '+esc(v)+'<div class="ans-box">1. Вступление<br>2. Анализ успеваемости<br>3. Тема собрания<br>4. Обсуждение<br>5. Решения и поручения<br>6. Разное</div></div>';
+        break;
+      case 'presentation':
+        if(!v.trim()){toast('Укажи тему');return}
+        r='<div class="result"><b>Презентация:</b> '+esc(v)+'<div class="ans-box">Слайд 1: Титул<br>Слайд 2: Цели<br>Слайд 3–6: Основное содержание<br>Слайд 7: Примеры / задачи<br>Слайд 8: Выводы<br>Слайд 9: Д/З</div></div>';
+        break;
+      case 'tablo':
+        if(!v.trim()){toast('Введи имена');return}
+        var names=v.split(/[,;\n]+/).map(function(x){return x.trim()}).filter(Boolean);
+        r='<div class="result"><b>Табло класса</b><table class="table"><tr><th>№</th><th>Ученик</th><th>Оценка</th><th>Примечание</th></tr>';
+        names.forEach(function(n,i){ r+='<tr><td>'+(i+1)+'</td><td>'+esc(n)+'</td><td>—</td><td></td></tr>' });
+        r+='</table></div>';
+        break;
+      case 'planner':
+        if(!v.trim()){toast('Введи дела');return}
+        var tasks=v.trim().split('\n').filter(Boolean);
+        r='<div class="result"><b>План</b><div class="ans-box">';
+        tasks.forEach(function(t,i){ r+=(i+1)+'. '+esc(t)+' — ~20 мин<br>' });
+        r+='</div></div>';
+        break;
+      case 'grades':
+        var nums=v.trim().split(/\s+/).map(Number).filter(function(n){return n>=1&&n<=5});
+        if(!nums.length){toast('Введи оценки 1–5');return}
+        var avg=(nums.reduce(function(a,b){return a+b},0)/nums.length).toFixed(2);
+        r='<div class="result"><b>Средний балл: '+avg+'</b><div class="ans-box">Оценок: '+nums.length+'<br>Сумма: '+nums.reduce(function(a,b){return a+b},0)+'</div></div>';
+        break;
+      case 'errAnalysis':
+        if(!v.trim()){toast('Укажи тему');return}
+        r='<div class="result"><b>Анализ ошибок:</b> '+esc(v)+'<div class="ans-box">Типичные ошибки:<br>1. Невнимательность к условию<br>2. Путаница в формулах / правилах<br>3. Арифметические ошибки<br><br><b>Как избежать:</b> читать условие дважды, проверять ответ, решать похожие задачи.</div></div>';
+        break;
+      case 'quest':
+        if(!v.trim()){toast('Укажи тему');return}
+        r='<div class="result"><b>Квест:</b> '+esc(v)+'<div class="ans-box"><b>Станция 1.</b> Вопрос-разминка<br><b>Станция 2.</b> Задача среднего уровня<br><b>Станция 3.</b> Творческое задание<br><b>Финал.</b> Главный вопрос квеста<br><br>За каждый правильный ответ — балл. Побеждает набравший больше.</div></div>';
+        break;
+      case 'duel':
+        r='<div class="result"><b>Дуэль:</b> '+esc(v)+'<div class="ans-box">Ты vs Бот<br><br>Правила: 5 вопросов, кто больше правильных — победил.<br>Нажми «Викторина» в игровых для полноценной игры.</div></div>';
+        break;
+      case 'crossword':
+        if(!v.trim()){toast('Укажи тему');return}
+        r='<div class="result"><b>Кроссворд:</b> '+esc(v)+'<div class="ans-box">По горизонтали:<br>1. … (5 букв)<br>3. … (7 букв)<br><br>По вертикали:<br>2. … (4 буквы)<br>4. … (6 букв)<br><br>Составь слова по теме и расположи пересечениями.</div></div>';
+        break;
+      case 'addPrompt':
+        if(!v.trim()){toast('Введи текст');return}
+        var adds=JSON.parse(sget('mgdz_adds')||'[]');
+        adds.push(v.trim().slice(0,500));
+        sset('mgdz_adds',JSON.stringify(adds));
+        r='<div class="result ok">✅ Дополнение принято ('+adds.length+')</div>';
+        break;
+      case 'advice':
+        if(!profile){toast('Нужен профиль');return}
+        r='<div class="result"><b>Советы для '+esc(profile.name)+'</b><div class="ans-box">Класс: '+esc(profile.cls)+'<br>Предметы: '+esc(profile.subj)+'<br>Цель: '+esc(profile.goal)+'<br><br>1. Распределяй время: сложные предметы — когда больше сил.<br>2. Используй карточки для запоминания.<br>3. Раз в неделю повторяй пройденное.<br>4. Следи за дневником и сроками.</div></div>';
+        break;
+      case 'secret':
+        if(v.trim().toUpperCase()==='DEVMODE-2024-MAKMAR'){
+          devMode=true; sset('mgdz_devmode','1'); refresh();
+          r='<div class="result ok">🛠 Режим разработчика активирован.</div>';
+          setTimeout(function(){go('dev')},800);
+        } else r='<div class="result"><span class="err">🔒 Код не подходит.</span></div>';
+        break;
+    }
+    out.innerHTML=r;
+  }
+
+  /* ===== GDZ SEARCH ===== */
+  function solveGdz(){
+    var subj=$('g-subj').value, cls=$('g-cls').value, auth=$('g-auth').value.trim(), num=$('g-num').value.trim();
+    if(!num){toast('Укажи номер');return}
+    var q='ГДЗ '+subj+' '+cls+' класс '+(auth?auth+' ':'')+'номер '+num;
+    var yandex='https://yandex.ru/search/?text='+encodeURIComponent(q);
+    var google='https://www.google.com/search?q='+encodeURIComponent(q);
+    var gdzru='https://gdz.ru/search/?q='+encodeURIComponent(subj+' '+cls+' '+auth+' '+num);
+    $('g-out').innerHTML='<div class="result">'+
+      '<b>📘 ГДЗ</b><br>Предмет: '+esc(subj)+'<br>Класс: '+esc(cls)+'<br>Автор: '+esc(auth||'—')+'<br>Номер: '+esc(num)+
+      '<div class="ans-box" style="margin-top:10px">Готовые решения ищи по ссылкам ниже. Перепроверь ответ самостоятельно.</div>'+
+      '<div class="links">'+
+      '<a href="'+yandex+'" target="_blank" rel="noopener">🔎 Яндекс: '+esc(q)+'</a><br>'+
+      '<a href="'+google+'" target="_blank" rel="noopener">🔎 Google</a><br>'+
+      '<a href="'+gdzru+'" target="_blank" rel="noopener">📘 GDZ.ru</a>'+
+      '</div>'+
+      '<p class="tiny">Формат ответа бота:<br>Решение → Ответ → Уверенность</p></div>';
+  }
+  window.solveGdz=solveGdz;
+
+  function openGdzQuick(){
+    $('tool-title').textContent='⚡ Быстрый ГДЗ';
+    $('tool-desc').textContent='Напиши одной строкой: «гдз 145 алгебра 8 Мерзляк»';
+    $('tool-body').innerHTML='<div class="field"><label>Запрос</label><input id="t-in" placeholder="гдз 145 алгебра 8 Мерзляк" onkeydown="if(event.key===\'Enter\')quickGdz()"></div><button class="btn primary" onclick="quickGdz()">Найти</button>';
+    $('tool-out').innerHTML='';
+    $('tool-back').onclick=function(){go('gdz')};
+    go('tool');
+  }
+  window.openGdzQuick=openGdzQuick;
+  window.quickGdz=function(){
+    var v=($('t-in')||{}).value||'';
+    var m=v.match(/(?:гдз\s+)?(\S+)\s+(\S+)\s+(\d+)\s*(.*)/i);
+    if(!m){toast('Формат: номер предмет класс [автор]');return}
+    // try smarter parse
+    var parts=v.replace(/^гдз\s+/i,'').trim().split(/\s+/);
+    var num='',subj='',cls='',auth='';
+    parts.forEach(function(p){
+      if(/^\d+([.,]\d+)?$/.test(p)||/^№?\d+/.test(p)) num=p.replace('№','');
+      else if(/^\d{1,2}$/.test(p)&&+p<=11) cls=p;
+      else if(!subj) subj=p;
+      else auth+=(auth?' ':'')+p;
+    });
+    if(!num){toast('Не вижу номер');return}
+    $('g-subj').value=subj||'Алгебра';
+    if(cls) $('g-cls').value=cls;
+    $('g-auth').value=auth;
+    $('g-num').value=num;
+    go('gdz-search');
+    solveGdz();
+  };
+
+  /* ===== MATH 6 ===== */
+  var m6rec=[];
+  function openM6(){
+    var M=window.MATH6;
+    if(!M){toast('Данные не загружены');return}
+    currentBookKey = null;
+    if($('m6-title')) $('m6-title').textContent = '📐 Математика 6 — по номерам';
+    $('m6-sub').textContent=M.book||'';
+    if($('m6-note')) $('m6-note').textContent = 'Введи номер (например 2.43) или выбери параграф. Есть пошаговые решения.';
+    var secs=$('m6-secs'); secs.innerHTML='';
+    (M.sections||[]).forEach(function(s){
+      var c=document.createElement('span'); c.className='chip'; c.textContent=s.t||s.id;
+      c.onclick=function(){ showM6Sec(s) };
+      secs.appendChild(c);
+    });
+    // chip "Все с решением"
+    var all=document.createElement('span'); all.className='chip'; all.textContent='✦ С решением';
+    all.onclick=function(){
+      var keys=Object.keys(M.s||{}).filter(function(k){return /^\d/.test(k)}).sort(function(a,b){
+        var pa=a.split('.'),pb=b.split('.');
+        return (+pa[0]-+pb[0])||(+pa[1]-+pb[1]);
+      });
+      $('m6-st').textContent='Номера с подробным решением: '+keys.length;
+      var box=$('m6-nums'); box.innerHTML='';
+      keys.forEach(function(k){
+        var c=document.createElement('span'); c.className='chip sm'; c.textContent=k;
+        c.onclick=function(){ $('m6-num').value=k; m6find() };
+        box.appendChild(c);
+      });
+    };
+    secs.appendChild(all);
+    $('m6-out').innerHTML='';
+    $('m6-nums').innerHTML='';
+    $('m6-st').textContent='';
+    renderM6Rec();
+    go('m6');
+  }
+  window.openM6=openM6;
+
+  function showM6Sec(s){
+    var M=window.MATH6||{};
+    var a=s.a||{};
+    var keys=Object.keys(a);
+    // если в секции нет a — фильтруем корневые ответы по id параграфа (1.xx, 2.xx, П.xx)
+    if(!keys.length && M.a){
+      var id=String(s.id||'');
+      keys=Object.keys(M.a).filter(function(k){
+        if(id==='П') return k.indexOf('П.')===0 || /^П\d/.test(k);
+        return k.indexOf(id+'.')===0;
+      });
+    }
+    $('m6-st').textContent='Параграф: '+(s.t||s.id)+' · ответов: '+keys.length;
+    var box=$('m6-nums'); box.innerHTML='';
+    keys.forEach(function(k){
+      var c=document.createElement('span'); c.className='chip sm'; c.textContent=k;
+      c.onclick=function(){ $('m6-num').value=k; m6find() };
+      box.appendChild(c);
+    });
+  }
+
+  function fmtAns(s){
+    if(!s) return '';
+    return String(s).replace(/\{(\d+)\|(\d+)\}/g,function(_,n,d){
+      return '<span class="frac"><span>'+n+'</span><span>'+d+'</span></span>';
+    }).replace(/(\d+)\{(\d+)\|(\d+)\}/g,function(_,w,n,d){
+      return '<span class="mix">'+w+'<span class="frac"><span>'+n+'</span><span>'+d+'</span></span></span>';
+    });
+  }
+
+  function m6find(){
+    var num=$('m6-num').value.trim().replace(',','.');
+    if(!num){toast('Введи номер');return}
+    var M=window.MATH6, found=null, secName='';
+    (M.sections||[]).forEach(function(s){
+      if(s.a&&s.a[num]!=null){ found=s.a[num]; secName=s.t||s.id }
+    });
+    if(found==null && M.a && M.a[num]!=null) found=M.a[num];
+    var steps = (M.s && M.s[num]) ? M.s[num] : null;
+    var html;
+    if(found!=null || steps){
+      html='<div class="result"><b>№ '+esc(num)+'</b>'+(secName?' <span class="tiny">('+esc(secName)+')</span>':'');
+      if(steps && steps.length){
+        html+='<div class="ans-steps"><b>Решение:</b>';
+        steps.forEach(function(t,i){
+          var raw = String(t);
+          if(raw.indexOf('COL:')===0){
+            html+='<div class="col-math">'+esc(raw.slice(4))+'</div>';
+          } else if(raw.indexOf(String.fromCharCode(10))>=0){
+            html+='<div class="col-math">'+esc(raw)+'</div>';
+          } else {
+            html+='<div class="step"><b>'+(i+1)+'.</b> '+esc(raw)+'</div>';
+          }
+        });
+        html+='</div>';
+      }
+      if(found!=null){
+        html+='<div class="ans-final">Ответ: '+fmtAns(found)+'</div>';
+      }
+      html+='</div>';
+      if(m6rec.indexOf(num)<0){
+        m6rec.unshift(num); if(m6rec.length>12) m6rec.pop(); sset('mgdz_m6rec',JSON.stringify(m6rec)); renderM6Rec();
+        if(profile){ addPoints(2, 'ГДЗ'); }
+      }
+    } else {
+      var q='ГДЗ математика 6 класс Виленкин '+num;
+      html='<div class="result"><b>№ '+esc(num)+'</b><div class="ans-box warn">⚠️ Ответа нет в локальной базе.</div>'+
+        '<div class="links"><a href="https://yandex.ru/search/?text='+encodeURIComponent(q)+'" target="_blank" rel="noopener">🔎 Искать в Яндексе</a></div></div>';
+    }
+    $('m6-out').innerHTML=html;
+  }
+  window.m6find=m6find;
+
+  function renderM6Rec(){
+    try{ m6rec=JSON.parse(sget('mgdz_m6rec')||'[]') }catch(e){ m6rec=[] }
+    var w=$('m6-rec-w'), box=$('m6-rec');
+    if(!m6rec.length){ w.hidden=true; return }
+    w.hidden=false; box.innerHTML='';
+    m6rec.forEach(function(k){
+      var c=document.createElement('span'); c.className='chip sm'; c.textContent=k;
+      c.onclick=function(){ $('m6-num').value=k; m6find() };
+      box.appendChild(c);
+    });
+  }
+
+  /* ===== GENERIC LOCAL BOOKS (География / Биология / Русский) ===== */
+  var currentBookKey = null;
+  function openLocalBook(key){
+    var B = window[key];
+    if(!B){ toast('Данные «'+key+'» не загружены'); return; }
+    currentBookKey = key;
+    var icons = {GEO56:'🌍', BIO56:'🧬', RUS6:'📖'};
+    if($('m6-title')) $('m6-title').textContent = (icons[key]||'📘') + ' ' + (B.title || key);
+    $('m6-sub').textContent = (B.book || B.title || key);
+    if($('m6-note')) $('m6-note').textContent = 'Скелет базы. Добавляй решения в соответствующий data-*.js → объект a.';
+    var secs = $('m6-secs'); secs.innerHTML = '';
+    (B.sections || []).forEach(function(s){
+      var c = document.createElement('span'); c.className = 'chip'; c.textContent = s.t || s.id;
+      c.onclick = function(){ showLocalSec(s); };
+      secs.appendChild(c);
+    });
+    $('m6-out').innerHTML = '<div class="ans-box warn">Скелет базы. Ответов пока мало или нет. Добавляй в data-*.js объект a: { "номер": "ответ" }.</div>';
+    $('m6-nums').innerHTML = '';
+    $('m6-st').textContent = B.title || key;
+    $('m6-num').value = '';
+    // hide recent for non-math
+    var rec = $('m6-rec-w'); if(rec) rec.hidden = true;
+    go('m6');
+  }
+  window.openLocalBook = openLocalBook;
+
+  function showLocalSec(s){
+    var B = window[currentBookKey];
+    if(!B) return;
+    // Prefer section-level a, fallback to root a filtered by id
+    var a = s.a || {};
+    var keys = Object.keys(a);
+    if(!keys.length && B.a){
+      // show a few root keys as example
+      keys = Object.keys(B.a).slice(0, 30);
+    }
+    $('m6-st').textContent = (s.t || s.id) + ' · ключей: ' + keys.length;
+    var box = $('m6-nums'); box.innerHTML = '';
+    keys.forEach(function(k){
+      var c = document.createElement('span'); c.className = 'chip sm'; c.textContent = k;
+      c.onclick = function(){ $('m6-num').value = k; localBookFind(); };
+      box.appendChild(c);
+    });
+  }
+
+  function localBookFind(){
+    var num = ($('m6-num').value || '').trim().replace(',', '.');
+    if(!num){ toast('Введи номер'); return; }
+    var B = window[currentBookKey];
+    if(!B){ toast('Книга не выбрана'); return; }
+    var found = null, secName = '';
+    if(B.a && B.a[num] != null) found = B.a[num];
+    (B.sections || []).forEach(function(s){
+      if(s.a && s.a[num] != null){ found = s.a[num]; secName = s.t || s.id; }
+    });
+    var html;
+    if(found != null){
+      var text = Array.isArray(found) ? found.join('<br>') : String(found);
+      html = '<div class="result"><b>№ '+esc(num)+'</b>'+(secName?' <span class="tiny">('+esc(secName)+')</span>':'')+
+        '<div class="ans-box">'+text+'</div><span class="ok">✅ Локальный ответ</span></div>';
+    } else {
+      var q = 'ГДЗ ' + (B.title || currentBookKey) + ' ' + num;
+      html = '<div class="result"><b>№ '+esc(num)+'</b><div class="ans-box warn">⚠️ В локальной базе ответа нет. Это скелет — добавь решение в data-файл.</div>'+
+        '<div class="links"><a href="https://yandex.ru/search/?text='+encodeURIComponent(q)+'" target="_blank" rel="noopener">🔎 Искать в Яндексе</a> · '+
+        '<a href="https://gdz.ru/search/?q='+encodeURIComponent(q)+'" target="_blank" rel="noopener">GDZ.ru</a></div></div>';
+    }
+    $('m6-out').innerHTML = html;
+  }
+  window.localBookFind = localBookFind;
+
+  function doLocalFind(){
+    if(currentBookKey) localBookFind();
+    else m6find();
+  }
+  window.doLocalFind = doLocalFind;
+
+  /* ===== DIARY ===== */
+  function openDiary(){
+    if(!profile){ toast('Дневник только с профилем'); return }
+    renderDiary(); go('diary');
+  }
+  function getDiary(){ try{return JSON.parse(sget('mgdz_diary')||'[]')}catch(e){return[]} }
+  function saveDiary(d){ sset('mgdz_diary',JSON.stringify(d)) }
+  function renderDiary(){
+    var list=getDiary();
+    $('diary-info').textContent='Сегодня: '+new Date().toLocaleDateString('ru-RU')+' · Заданий: '+list.length;
+    var box=$('diary-list'); box.innerHTML='';
+    if(!list.length){ box.innerHTML='<p class="muted">Пока пусто. Добавь задание ниже.</p>'; $('diary-plan').hidden=true; return }
+    list.sort(function(a,b){ return a.days-b.days });
+    var total=0;
+    list.forEach(function(it,idx){
+      total+=it.mins||20;
+      var cls='diary-item'+(it.done?' done':(it.days<=1?' urgent':(it.days<=3?' mid':'')));
+      var tag=it.done?'<span class="tag green">сделано</span>':(it.days<=1?'<span class="tag red">срочно</span>':'<span class="tag yellow">'+it.days+' дн.</span>');
+      var d=document.createElement('div'); d.className=cls;
+      d.innerHTML='<h4>📖 '+esc(it.subj)+' — '+esc(it.task)+'</h4>'+
+        '<p class="tiny">⏱ ~'+(it.mins||20)+' мин · '+tag+'</p>'+
+        '<div class="row" style="margin-top:6px"><button class="btn sm" onclick="toggleDiary('+idx+')">'+(it.done?'Вернуть':'Сделано')+'</button>'+
+        '<button class="btn sm danger" onclick="delDiary('+idx+')">Удалить</button></div>';
+      box.appendChild(d);
+    });
+    // plan
+    var pending=list.filter(function(x){return !x.done});
+    if(pending.length){
+      $('diary-plan').hidden=false;
+      var pb=$('diary-plan-body'); pb.innerHTML='';
+      var t=0;
+      pending.forEach(function(it,i){
+        t+=it.mins||20;
+        pb.innerHTML+=(i+1)+'. '+esc(it.subj)+' — '+(it.mins||20)+' мин<br>';
+        if(i<pending.length-1) pb.innerHTML+='&nbsp;&nbsp;↳ перерыв 5 мин<br>';
+      });
+      pb.innerHTML+='<p class="tiny" style="margin-top:8px">Всего ≈ '+t+' мин + перерывы</p>';
+    } else $('diary-plan').hidden=true;
+  }
+  function addDiary(){
+    var s=$('d-subj').value.trim(), t=$('d-task').value.trim();
+    if(!s||!t){toast('Заполни предмет и задание');return}
+    var list=getDiary();
+    list.push({subj:s,task:t,days:+$('d-days').value||1,mins:+$('d-mins').value||20,done:false});
+    saveDiary(list);
+    $('d-subj').value=''; $('d-task').value='';
+    renderDiary(); toast('Добавлено');
+  }
+  function toggleDiary(i){ var list=getDiary(); list[i].done=!list[i].done; saveDiary(list); renderDiary() }
+  function delDiary(i){ var list=getDiary(); list.splice(i,1); saveDiary(list); renderDiary() }
+  window.addDiary=addDiary; window.toggleDiary=toggleDiary; window.delDiary=delDiary;
+
+  /* ===== PROFILE ===== */
+  function openProfile(){
+    if(!profile && sget('mgdz_mode')!=='guest'){ go('start'); return }
+    if($('p-code')) $('p-code').hidden=true;
+    if($('p-mgdz')) $('p-mgdz').hidden=true;
+    go('profile');
+    renderProfile();
+  }
+  window.openProfile=openProfile;
+
+  function showCode(){
+    if(!profile){toast('Нет профиля');return}
+    var code='=== MAKMARGDZ-PROFILE ===\nИмя: '+profile.name+'\nКласс: '+profile.cls+'\nПредметы: '+profile.subj+'\nЦель: '+profile.goal+'\nДата: '+profile.date+'\n=== КОНЕЦ ===';
+    $('p-pre').textContent=code; $('p-code').hidden=false;
+  }
+  function copyCode(){
+    var t=$('p-pre').textContent;
+    if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){toast('Скопировано')});
+    else toast('Скопируй вручную');
+  }
+  function showMGDZ(){
+    // Simple deterministic-ish code with 7391 marker
+    var id='0001';
+    if(profile) id=String((profile.name.length*100+profile.cls.length)%9999).padStart(4,'0');
+    var code='739108211000'+id+'000000000000';
+    $('p-mgdz-pre').textContent=code.match(/.{1,4}/g).join(' ')+'\n\nБез пробелов:\n'+code;
+    $('p-mgdz').hidden=false;
+  }
+  window.showCode=showCode; window.copyCode=copyCode; window.showMGDZ=showMGDZ;
+
+  /* ===== CALCULATOR ===== */
+  var calcExpr = '0';
+  var calcFresh = true;
+
+  function calcTab(el,id){
+    document.querySelectorAll('#s-calc .tab').forEach(function(t){t.classList.remove('on')});
+    el.classList.add('on');
+    ['basic','sci','frac','eq','pct'].forEach(function(x){ var n=$('calc-'+x); if(n) n.classList.toggle('hidden',x!==id) });
+    $('calc-out').style.display='none';
+    if(id==='basic'||id==='sci') calcRender();
+  }
+  window.calcTab=calcTab;
+
+  function calcRender(){
+    var d = $('calc-display');
+    var ds = $('calc-display-sci');
+    if(d) d.textContent = calcExpr;
+    if(ds) ds.textContent = calcExpr;
+  }
+
+  function calcPress(key){
+    if(key==='C'){ calcExpr='0'; calcFresh=true; calcRender(); return; }
+    if(key==='⌫'){
+      calcExpr = calcExpr.length<=1 ? '0' : calcExpr.slice(0,-1);
+      calcFresh = false; calcRender(); return;
+    }
+    if(key==='='){
+      try{
+        var e = calcExpr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/,/g,'.');
+        e = e.replace(/π/g,'Math.PI').replace(/√\(/g,'Math.sqrt(');
+        e = e.replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');
+        if(!/^[\d\s+\-*/().MathPIEsqrt,]+$/.test(e.replace(/Math\.(PI|sqrt|pow|sin|cos|tan|log|abs)/g,''))) throw 0;
+        var r = Function('"use strict";return ('+e+')')();
+        if(typeof r!=='number' || !isFinite(r)) throw 0;
+        calcExpr = String(Math.round(r*1e10)/1e10);
+        calcFresh = true;
+      }catch(err){ toast('Ошибка'); calcExpr='0'; calcFresh=true; }
+      calcRender(); return;
+    }
+    if(key==='±'){
+      if(calcExpr[0]==='-') calcExpr=calcExpr.slice(1);
+      else if(calcExpr!=='0') calcExpr='-'+calcExpr;
+      calcRender(); return;
+    }
+    if(['sin','cos','tan','log','ln','√','x²','1/x','x^y'].indexOf(key)>=0){
+      try{
+        var v = parseFloat(calcExpr.replace(',','.'));
+        if(isNaN(v)) throw 0;
+        var r;
+        if(key==='sin') r=Math.sin(v*Math.PI/180);
+        else if(key==='cos') r=Math.cos(v*Math.PI/180);
+        else if(key==='tan') r=Math.tan(v*Math.PI/180);
+        else if(key==='log') r=Math.log10(v);
+        else if(key==='ln') r=Math.log(v);
+        else if(key==='√') r=Math.sqrt(v);
+        else if(key==='x²') r=v*v;
+        else if(key==='1/x') r=1/v;
+        else if(key==='x^y'){ calcExpr = calcExpr + '^'; calcFresh=false; calcRender(); return; }
+        calcExpr = String(Math.round(r*1e10)/1e10);
+        calcFresh = true;
+      }catch(err){ toast('Ошибка'); }
+      calcRender(); return;
+    }
+    if(key==='π'){ calcExpr = calcFresh ? 'π' : calcExpr+'π'; calcFresh=false; calcRender(); return; }
+    if(calcFresh && /[0-9.]/.test(key)){ calcExpr = key==='.' ? '0.' : key; calcFresh=false; calcRender(); return; }
+    if(calcFresh && /[+\-×÷]/.test(key)){ calcFresh=false; calcExpr = calcExpr + key; calcRender(); return; }
+    // operators replace trailing op
+    if(/[+\-×÷]/.test(key) && /[+\-×÷]$/.test(calcExpr)){ calcExpr = calcExpr.slice(0,-1)+key; calcRender(); return; }
+    if(key==='.' && /\d*\.\d*$/.test(calcExpr.split(/[+\-×÷]/).pop())) return;
+    calcExpr = (calcExpr==='0' && key!=='.') ? key : calcExpr + key;
+    calcFresh = false;
+    calcRender();
+  }
+  window.calcPress = calcPress;
+
+  function buildCalcKeys(){
+    var basic = [
+      ['C','⌫','%','÷'],
+      ['7','8','9','×'],
+      ['4','5','6','−'],
+      ['1','2','3','+'],
+      ['±','0','.','=']
+    ];
+    var sci = [
+      ['sin','cos','tan','log','ln'],
+      ['√','x²','1/x','π','^'],
+      ['C','⌫','%','÷','('],
+      ['7','8','9','×',')'],
+      ['4','5','6','−','e'],
+      ['1','2','3','+','±'],
+      ['0','0','.','=','=']
+    ];
+    function fill(box, rows, mapKey){
+      if(!box) return;
+      box.innerHTML = '';
+      rows.forEach(function(row){
+        row.forEach(function(k){
+          var b = document.createElement('button');
+          b.type='button'; b.className='ck';
+          if(['÷','×','−','+','%','^'].indexOf(k)>=0) b.className+=' op';
+          if(k==='=') b.className+=' eq';
+          if(['sin','cos','tan','log','ln','√','x²','1/x','π','e','(',')'].indexOf(k)>=0) b.className+=' fn';
+          b.textContent = k==='−'?'−':k;
+          b.onclick = function(){ calcPress(mapKey?mapKey(k):k); };
+          box.appendChild(b);
+        });
+      });
+    }
+    fill($('calc-keys'), basic);
+    // sci simplified grid without dup zeros
+    var sciBox = $('calc-keys-sci');
+    if(sciBox){
+      sciBox.innerHTML='';
+      var keys = ['sin','cos','tan','log','ln','√','x²','1/x','π','^','C','⌫','%','÷','(',')','7','8','9','×','4','5','6','−','1','2','3','+','±','0','.','='];
+      keys.forEach(function(k){
+        var b=document.createElement('button'); b.type='button'; b.className='ck';
+        if(['÷','×','−','+','%','^'].indexOf(k)>=0) b.className+=' op';
+        if(k==='=') b.className+=' eq';
+        if(['sin','cos','tan','log','ln','√','x²','1/x','π','(',')'].indexOf(k)>=0) b.className+=' fn';
+        b.textContent=k;
+        b.onclick=function(){
+          if(k==='^'){ calcExpr += (calcFresh?'':'') ; calcExpr = (calcFresh?calcExpr:calcExpr)+'**'; calcFresh=false; calcRender(); return; }
+          if(k==='('||k===')'){ calcExpr = (calcExpr==='0'?k:calcExpr+k); calcFresh=false; calcRender(); return; }
+          calcPress(k);
+        };
+        sciBox.appendChild(b);
+      });
+    }
+  }
+
+  function gcd(a,b){ a=Math.abs(a);b=Math.abs(b); while(b){var t=b;b=a%b;a=t} return a||1 }
+  function doFrac(){
+    var n1=+$('f-n1').value,d1=+$('f-d1').value,n2=+$('f-n2').value,d2=+$('f-d2').value,op=$('f-op').value;
+    if(!d1||!d2){toast('Знаменатель ≠ 0');return}
+    var rn,rd;
+    if(op==='+'){ rn=n1*d2+n2*d1; rd=d1*d2 }
+    else if(op==='-'){ rn=n1*d2-n2*d1; rd=d1*d2 }
+    else if(op==='*'){ rn=n1*n2; rd=d1*d2 }
+    else { rn=n1*d2; rd=d1*n2 }
+    if(!rd){toast('Деление на 0');return}
+    var g=gcd(rn,rd); rn/=g; rd/=g;
+    if(rd<0){rn=-rn;rd=-rd}
+    $('calc-out').style.display='block';
+    $('calc-out').innerHTML='<b>Результат:</b> '+(rd===1?rn:(rn+'/'+rd))+(rd!==1?' = '+(rn/rd).toFixed(6):'');
+  }
+  function doEq(){
+    var a=+$('e-a').value,b=+$('e-b').value,c=+$('e-c').value;
+    if(!a){toast('a ≠ 0');return}
+    var x=(c-b)/a;
+    $('calc-out').style.display='block';
+    $('calc-out').innerHTML='<b>x =</b> '+x;
+  }
+  function doQuad(){
+    var a=+$('q-a').value,b=+$('q-b').value,c=+$('q-c').value;
+    if(!a){toast('a ≠ 0');return}
+    var D=b*b-4*a*c;
+    $('calc-out').style.display='block';
+    if(D<0) $('calc-out').innerHTML='<b>D =</b> '+D+' — действительных корней нет';
+    else if(D===0) $('calc-out').innerHTML='<b>D = 0</b><br>x = '+(-b/(2*a));
+    else {
+      var s=Math.sqrt(D);
+      $('calc-out').innerHTML='<b>D =</b> '+D+'<br>x₁ = '+((-b+s)/(2*a))+'<br>x₂ = '+((-b-s)/(2*a));
+    }
+  }
+  function doPct(){
+    var n=+$('p-num').value,p=+$('p-pct').value;
+    $('calc-out').style.display='block';
+    $('calc-out').innerHTML='<b>'+p+'% от '+n+' =</b> '+(n*p/100)+'<br><b>'+n+' + '+p+'% =</b> '+(n*(1+p/100))+'<br><b>'+n+' − '+p+'% =</b> '+(n*(1-p/100))+'<br><b>'+n+' это сколько % от другого числа?</b> укажи второе число в «Число» и пересчитай долю вручную: (часть/целое)×100';
+  }
+  window.doFrac=doFrac; window.doEq=doEq; window.doPct=doPct; window.doQuad=doQuad;
+  buildCalcKeys();
+  calcRender();
+
+  /* ===== FORMULAS ===== */
+  var FORMULAS={
+    'Алгебра':[
+      ['Квадратное уравнение','ax²+bx+c=0; D=b²−4ac; x=(−b±√D)/(2a)'],
+      ['Теорема Виета','x₁+x₂=−b/a; x₁·x₂=c/a'],
+      ['Арифм. прогрессия','aₙ=a₁+(n−1)d; Sₙ=n/2·(a₁+aₙ)'],
+      ['Геом. прогрессия','bₙ=b₁·qⁿ⁻¹; Sₙ=b₁·(qⁿ−1)/(q−1)'],
+      ['Степени','aᵐ·aⁿ=aᵐ⁺ⁿ; (aᵐ)ⁿ=aᵐⁿ; aᵐ/aⁿ=aᵐ⁻ⁿ']
+    ],
+    'Геометрия':[
+      ['Пифагор','a²+b²=c²'],
+      ['Площадь треугольника','S=½·a·h; S=½·ab·sinC; формула Герона'],
+      ['Площадь круга','S=πr²; C=2πr'],
+      ['Площадь трапеции','S=½·(a+b)·h'],
+      ['Объём куба / прямоуг.','V=a³; V=abc']
+    ],
+    'Физика':[
+      ['Скорость','v=s/t'],
+      ['Плотность','ρ=m/V'],
+      ['Сила','F=ma'],
+      ['Давление','p=F/S'],
+      ['Работа','A=Fs·cosα'],
+      ['Мощность','N=A/t'],
+      ['Закон Ома','I=U/R'],
+      ['Энергия кинет.','Eₖ=mv²/2'],
+      ['Энергия потен.','Eₚ=mgh']
+    ],
+    'Химия':[
+      ['Количество вещества','n=m/M'],
+      ['Молярный объём','V=n·Vₘ (Vₘ=22,4 л/моль)'],
+      ['Массовая доля','w=m(в-ва)/m(раствора)'],
+      ['Закон Авогадро','N=n·Nₐ']
+    ]
+  };
+  function openFormulas(){
+    var tabs=$('form-tabs'); tabs.innerHTML='';
+    var keys=Object.keys(FORMULAS);
+    keys.forEach(function(k,i){
+      var t=document.createElement('div'); t.className='tab'+(i===0?' on':''); t.textContent=k;
+      t.onclick=function(){ document.querySelectorAll('#form-tabs .tab').forEach(function(x){x.classList.remove('on')}); t.classList.add('on'); showForm(k) };
+      tabs.appendChild(t);
+    });
+    showForm(keys[0]); go('formulas');
+  }
+  function showForm(k){
+    var b=$('form-body'); b.innerHTML='';
+    FORMULAS[k].forEach(function(f){
+      b.innerHTML+='<div class="list-item"><h4>'+esc(f[0])+'</h4><p>'+esc(f[1])+'</p></div>';
+    });
+  }
+
+  /* ===== PERIODIC ===== */
+  var ELEMENTS=[
+    [1,'H','Водород',1,'nonmet'],[2,'He','Гелий',18,'noble'],
+    [3,'Li','Литий',1,'alkali'],[4,'Be','Бериллий',2,'alkearth'],[5,'B','Бор',13,'metalloid'],[6,'C','Углерод',14,'nonmet'],[7,'N','Азот',15,'nonmet'],[8,'O','Кислород',16,'nonmet'],[9,'F','Фтор',17,'halogen'],[10,'Ne','Неон',18,'noble'],
+    [11,'Na','Натрий',1,'alkali'],[12,'Mg','Магний',2,'alkearth'],[13,'Al','Алюминий',13,'trans'],[14,'Si','Кремний',14,'metalloid'],[15,'P','Фосфор',15,'nonmet'],[16,'S','Сера',16,'nonmet'],[17,'Cl','Хлор',17,'halogen'],[18,'Ar','Аргон',18,'noble'],
+    [19,'K','Калий',1,'alkali'],[20,'Ca','Кальций',2,'alkearth'],[21,'Sc','Скандий',3,'trans'],[22,'Ti','Титан',4,'trans'],[23,'V','Ванадий',5,'trans'],[24,'Cr','Хром',6,'trans'],[25,'Mn','Марганец',7,'trans'],[26,'Fe','Железо',8,'trans'],[27,'Co','Кобальт',9,'trans'],[28,'Ni','Никель',10,'trans'],[29,'Cu','Медь',11,'trans'],[30,'Zn','Цинк',12,'trans'],
+    [31,'Ga','Галлий',13,'trans'],[32,'Ge','Германий',14,'metalloid'],[33,'As','Мышьяк',15,'metalloid'],[34,'Se','Селен',16,'nonmet'],[35,'Br','Бром',17,'halogen'],[36,'Kr','Криптон',18,'noble'],
+    [37,'Rb','Рубидий',1,'alkali'],[38,'Sr','Стронций',2,'alkearth'],[39,'Y','Иттрий',3,'trans'],[40,'Zr','Цирконий',4,'trans'],
+    [47,'Ag','Серебро',11,'trans'],[48,'Cd','Кадмий',12,'trans'],[50,'Sn','Олово',14,'trans'],[53,'I','Иод',17,'halogen'],[54,'Xe','Ксенон',18,'noble'],
+    [55,'Cs','Цезий',1,'alkali'],[56,'Ba','Барий',2,'alkearth'],[57,'La','Лантан',3,'lanth'],[74,'W','Вольфрам',6,'trans'],[78,'Pt','Платина',10,'trans'],[79,'Au','Золото',11,'trans'],[80,'Hg','Ртуть',12,'trans'],[82,'Pb','Свинец',14,'trans'],[86,'Rn','Радон',18,'noble'],
+    [92,'U','Уран',3,'act']
+  ];
+  function openPeriodic(){
+    var box=$('ptable'); box.innerHTML='';
+    // simplified grid: place by group roughly
+    ELEMENTS.forEach(function(el){
+      var d=document.createElement('div');
+      d.className='el '+el[4];
+      d.style.gridColumn=el[3];
+      d.innerHTML='<span>'+el[0]+'</span><b>'+el[1]+'</b>';
+      d.title=el[2];
+      d.onclick=function(){
+        $('el-info').style.display='block';
+        $('el-info').innerHTML='<b>'+el[1]+' — '+el[2]+'</b><br>Атомный номер: '+el[0]+'<br>Группа (упрощ.): '+el[3];
+      };
+      box.appendChild(d);
+    });
+    go('periodic');
+  }
+
+  /* ===== FLASHCARDS ===== */
+  var CARD_SETS={
+    irr:[
+      ['go','went — gone'],['be','was/were — been'],['have','had — had'],['do','did — done'],
+      ['say','said — said'],['get','got — got/gotten'],['make','made — made'],['know','knew — known'],
+      ['think','thought — thought'],['take','took — taken'],['see','saw — seen'],['come','came — come'],
+      ['write','wrote — written'],['read','read — read'],['give','gave — given']
+    ],
+    math:[
+      ['Теорема Пифагора','a² + b² = c²'],['Дискриминант','D = b² − 4ac'],['Площадь круга','S = πr²'],
+      ['Синус острого угла','противолежащий катет / гипотенуза'],['Корни кв. уравнения','x = (−b ± √D) / (2a)']
+    ],
+    phys:[
+      ['Скорость','v = s / t'],['Сила','F = m · a'],['Закон Ома','I = U / R'],
+      ['Давление','p = F / S'],['Кинетическая энергия','E = mv² / 2']
+    ],
+    hist:[
+      ['Куликовская битва','1380'],['Отечественная война','1812'],['Отмена крепостного права','1861'],
+      ['Октябрьская революция','1917'],['Великая Отечественная война','1941–1945']
+    ],
+    chem:[
+      ['Валентность H','I'],['Валентность O','II'],['Валентность C','IV'],
+      ['Формула воды','H₂O'],['Формула углекислого газа','CO₂']
+    ]
+  };
+  var cardIdx=0, cardList=[];
+  function loadCards(){
+    var set=$('card-set').value;
+    cardList=CARD_SETS[set]||[];
+    cardIdx=0; showCard();
+  }
+  function showCard(){
+    if(!cardList.length) return;
+    $('flash').classList.remove('flipped');
+    $('card-q').textContent=cardList[cardIdx][0];
+    $('card-a').textContent=cardList[cardIdx][1];
+    $('card-prog').textContent=(cardIdx+1)+' / '+cardList.length;
+  }
+  function flipCard(){ $('flash').classList.toggle('flipped') }
+  function nextCard(){ cardIdx=(cardIdx+1)%cardList.length; showCard() }
+  function prevCard(){ cardIdx=(cardIdx-1+cardList.length)%cardList.length; showCard() }
+  window.loadCards=loadCards; window.flipCard=flipCard; window.nextCard=nextCard; window.prevCard=prevCard;
+
+  /* ===== QUIZ ===== */
+  var QUIZZES={
+    math:[
+      {q:'Чему равен корень из 144?',a:['10','12','14','16'],c:1},
+      {q:'2³ = ?',a:['6','8','9','4'],c:1},
+      {q:'Площадь квадрата со стороной 5?',a:['10','20','25','15'],c:2},
+      {q:'Сколько градусов в развёрнутом угле?',a:['90','180','270','360'],c:1},
+      {q:'0,5 как обыкновенная дробь?',a:['1/5','1/2','2/5','5/1'],c:1}
+    ],
+    ru:[
+      {q:'Какая часть речи отвечает на вопросы «кто? что?»?',a:['Глагол','Прилагательное','Существительное','Наречие'],c:2},
+      {q:'Сколько гласных букв в русском алфавите?',a:['8','10','6','12'],c:1},
+      {q:'Антоним слова «горячий»?',a:['Тёплый','Холодный','Жаркий','Огненный'],c:1},
+      {q:'Что такое подлежащее?',a:['Действие','Главный член предложения','Обстоятельство','Определение'],c:1},
+      {q:'«Не» с глаголами пишется…',a:['Всегда слитно','Всегда раздельно','Через дефис','Зависит от смысла'],c:1}
+    ],
+    hist:[
+      {q:'В каком году была Куликовская битва?',a:['1240','1380','1480','1612'],c:1},
+      {q:'Кто был первым императором России?',a:['Иван Грозный','Пётр I','Екатерина II','Александр I'],c:1},
+      {q:'Год отмены крепостного права?',a:['1801','1825','1861','1905'],c:2},
+      {q:'Начало Великой Отечественной войны?',a:['1 сентября 1939','22 июня 1941','9 мая 1945','7 ноября 1917'],c:1},
+      {q:'Столица Древней Руси?',a:['Москва','Новгород','Киев','Владимир'],c:2}
+    ],
+    geo:[
+      {q:'Столица Франции?',a:['Берлин','Париж','Мадрид','Рим'],c:1},
+      {q:'Самая длинная река России?',a:['Волга','Обь','Лена','Енисей'],c:0},
+      {q:'Самый большой океан?',a:['Атлантический','Индийский','Тихий','Северный Ледовитый'],c:2},
+      {q:'Столица Японии?',a:['Сеул','Пекин','Токио','Бангкок'],c:2},
+      {q:'Какой материк самый большой?',a:['Африка','Евразия','Северная Америка','Австралия'],c:1}
+    ],
+    phys:[
+      {q:'Единица силы в СИ?',a:['Джоуль','Ньютон','Ватт','Паскаль'],c:1},
+      {q:'Формула скорости?',a:['v=s/t','v=t/s','v=s·t','v=m/V'],c:0},
+      {q:'Закон Ома: I = ?',a:['U·R','U/R','R/U','U+R'],c:1},
+      {q:'Плотность — это?',a:['m/V','V/m','m·V','F/S'],c:0},
+      {q:'Единица давления?',a:['Ньютон','Паскаль','Джоуль','Ампер'],c:1}
+    ]
+  };
+  var quizData=[], quizI=0, quizScore=0;
+  function startQuiz(){
+    var th=$('quiz-theme').value;
+    quizData=(QUIZZES[th]||[]).slice();
+    // shuffle
+    for(var i=quizData.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=quizData[i]; quizData[i]=quizData[j]; quizData[j]=t }
+    quizI=0; quizScore=0;
+    $('quiz-start').classList.add('hidden');
+    $('quiz-end').classList.add('hidden');
+    $('quiz-play').classList.remove('hidden');
+    showQuizQ();
+  }
+  function showQuizQ(){
+    if(quizI>=quizData.length){
+      $('quiz-play').classList.add('hidden');
+      $('quiz-end').classList.remove('hidden');
+      $('quiz-score').textContent=quizScore+' / '+quizData.length;
+      $('quiz-msg').textContent=quizScore===quizData.length?'Отлично!':quizScore>=quizData.length/2?'Хороший результат':'Есть над чем поработать';
+      return;
+    }
+    var q=quizData[quizI];
+    $('quiz-n').textContent='Вопрос '+(quizI+1)+' из '+quizData.length;
+    $('quiz-q').textContent=q.q;
+    $('quiz-fb').textContent='';
+    var opts=$('quiz-opts'); opts.innerHTML='';
+    q.a.forEach(function(ans,i){
+      var d=document.createElement('div'); d.className='q-item'; d.textContent=ans;
+      d.onclick=function(){
+        if(d.parentNode.dataset.done) return;
+        d.parentNode.dataset.done='1';
+        if(i===q.c){ d.classList.add('correct'); quizScore++; $('quiz-fb').innerHTML='<span class="ok">Верно!</span>' }
+        else{ d.classList.add('wrong'); opts.children[q.c].classList.add('correct'); $('quiz-fb').innerHTML='<span class="err">Неверно.</span> Ответ: '+q.a[q.c] }
+        setTimeout(function(){ quizI++; showQuizQ() },900);
+      };
+      opts.appendChild(d);
+    });
+  }
+  window.startQuiz=startQuiz;
+
+  /* ===== SUDOKU ===== */
+  var sudokuSol=[];
+  function genSudoku(){
+    // Simple fixed easy puzzle
+    var puzzles=[
+      ['530070000','600195000','098000060','800060003','400803001','700020006','060000280','000419005','000080079'],
+      ['200080300','060070084','030500209','000105408','000000000','402706000','301007040','720040060','004010003'],
+      ['000000907','000420180','000705600','070000060','030500010','040000030','003004000','028037000','609000000']
+    ];
+    var p=puzzles[Math.floor(Math.random()*puzzles.length)];
+    // compute solution via backtrack for check
+    var grid=p.map(function(r){return r.split('').map(Number)});
+    solveGrid(grid);
+    sudokuSol=grid.map(function(r){return r.slice()});
+    var box=$('sudoku'); box.innerHTML='';
+    for(var r=0;r<9;r++){
+      for(var c=0;c<9;c++){
+        var inp=document.createElement('input');
+        inp.maxLength=1; inp.dataset.r=r; inp.dataset.c=c;
+        var v=p[r][c];
+        if(v!=='0'){ inp.value=v; inp.readOnly=true; inp.className='fixed' }
+        else{ inp.value=''; inp.oninput=function(){ this.value=this.value.replace(/\D/g,'').slice(0,1) } }
+        // thicker borders for 3x3
+        if(c%3===0) inp.style.borderLeft='2px solid var(--text)';
+        if(r%3===0) inp.style.borderTop='2px solid var(--text)';
+        box.appendChild(inp);
+      }
+    }
+    $('sudoku-msg').textContent='';
+  }
+  function solveGrid(g){
+    for(var r=0;r<9;r++) for(var c=0;c<9;c++) if(g[r][c]===0){
+      for(var n=1;n<=9;n++) if(okSud(g,r,c,n)){ g[r][c]=n; if(solveGrid(g)) return true; g[r][c]=0 }
+      return false;
+    }
+    return true;
+  }
+  function okSud(g,r,c,n){
+    for(var i=0;i<9;i++) if(g[r][i]===n||g[i][c]===n) return false;
+    var br=r-r%3,bc=c-c%3;
+    for(var i=0;i<3;i++) for(var j=0;j<3;j++) if(g[br+i][bc+j]===n) return false;
+    return true;
+  }
+  function checkSudoku(){
+    var inputs=$('sudoku').querySelectorAll('input');
+    var ok=true, filled=0;
+    inputs.forEach(function(inp){
+      var r=+inp.dataset.r,c=+inp.dataset.c,v=+inp.value;
+      if(inp.value) filled++;
+      if(inp.value && v!==sudokuSol[r][c]){ ok=false; inp.style.background='rgba(217,76,76,.2)' }
+      else if(!inp.readOnly) inp.style.background='';
+    });
+    if(filled<81){ $('sudoku-msg').innerHTML='<span class="warn">Заполни все клетки</span>'; return }
+    $('sudoku-msg').innerHTML=ok?'<span class="ok">✅ Верно! Судоку решено.</span>':'<span class="err">Есть ошибки</span>';
+  }
+  function solveSudoku(){
+    var inputs=$('sudoku').querySelectorAll('input');
+    inputs.forEach(function(inp){
+      if(!inp.readOnly){ inp.value=sudokuSol[+inp.dataset.r][+inp.dataset.c]; inp.style.background='' }
+    });
+    $('sudoku-msg').innerHTML='<span class="ok">Показано решение</span>';
+  }
+  window.genSudoku=genSudoku; window.checkSudoku=checkSudoku; window.solveSudoku=solveSudoku;
+
+  /* ===== IRREGULAR ===== */
+  var IRREG=[
+    ['be','was/were','been'],['beat','beat','beaten'],['become','became','become'],['begin','began','begun'],
+    ['break','broke','broken'],['bring','brought','brought'],['build','built','built'],['buy','bought','bought'],
+    ['catch','caught','caught'],['choose','chose','chosen'],['come','came','come'],['cost','cost','cost'],
+    ['cut','cut','cut'],['do','did','done'],['draw','drew','drawn'],['drink','drank','drunk'],
+    ['drive','drove','driven'],['eat','ate','eaten'],['fall','fell','fallen'],['feel','felt','felt'],
+    ['fight','fought','fought'],['find','found','found'],['fly','flew','flown'],['forget','forgot','forgotten'],
+    ['get','got','got'],['give','gave','given'],['go','went','gone'],['grow','grew','grown'],
+    ['have','had','had'],['hear','heard','heard'],['hide','hid','hidden'],['hit','hit','hit'],
+    ['hold','held','held'],['keep','kept','kept'],['know','knew','known'],['leave','left','left'],
+    ['lend','lent','lent'],['let','let','let'],['lie','lay','lain'],['lose','lost','lost'],
+    ['make','made','made'],['mean','meant','meant'],['meet','met','met'],['pay','paid','paid'],
+    ['put','put','put'],['read','read','read'],['ride','rode','ridden'],['ring','rang','rung'],
+    ['rise','rose','risen'],['run','ran','run'],['say','said','said'],['see','saw','seen'],
+    ['sell','sold','sold'],['send','sent','sent'],['set','set','set'],['show','showed','shown'],
+    ['shut','shut','shut'],['sing','sang','sung'],['sit','sat','sat'],['sleep','slept','slept'],
+    ['speak','spoke','spoken'],['spend','spent','spent'],['stand','stood','stood'],['swim','swam','swum'],
+    ['take','took','taken'],['teach','taught','taught'],['tell','told','told'],['think','thought','thought'],
+    ['throw','threw','thrown'],['understand','understood','understood'],['wake','woke','woken'],
+    ['wear','wore','worn'],['win','won','won'],['write','wrote','written']
+  ];
+  function renderIrr(filter){
+    var box=$('irr-list');
+    var q = (filter || '').toLowerCase().trim();
+    var html = '<table class="table irr-table"><thead><tr><th>V1</th><th>V2</th><th>V3</th></tr></thead><tbody>';
+    var n = 0;
+    for(var i=0;i<IRREG.length;i++){
+      var r = IRREG[i];
+      if(q){
+        var hay = (r[0]+' '+r[1]+' '+r[2]).toLowerCase();
+        if(hay.indexOf(q) < 0) continue;
+      }
+      html += '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
+      n++;
+    }
+    html += '</tbody></table>';
+    if(!n) box.innerHTML = '<p class="muted">Ничего не найдено по запросу «'+esc(q)+'»</p>';
+    else box.innerHTML = html;
+  }
+  function filterIrr(){ renderIrr($('irr-q').value) }
+  window.filterIrr=filterIrr;
+  window.renderIrr=renderIrr;
+
+  /* ===== GEO ===== */
+  var GEO={
+    cap:[
+      ['Россия','Москва'],['Франция','Париж'],['Германия','Берлин'],['Италия','Рим'],['Испания','Мадрид'],
+      ['Великобритания','Лондон'],['Китай','Пекин'],['Япония','Токио'],['США','Вашингтон'],['Канада','Оттава'],
+      ['Бразилия','Бразилиа'],['Индия','Нью-Дели'],['Турция','Анкара'],['Египет','Каир'],['Австралия','Канберра'],
+      ['Польша','Варшава'],['Украина','Киев'],['Казахстан','Астана'],['Беларусь','Минск'],['Финляндия','Хельсинки']
+    ],
+    river:[
+      ['Волга','Россия','самая длинная в Европе'],['Нил','Африка','одна из самых длинных'],['Амазонка','Юж. Америка','самая полноводная'],
+      ['Янцзы','Китай',''],['Миссисипи','США',''],['Дунай','Европа',''],['Обь','Россия',''],['Енисей','Россия','']
+    ],
+    mount:[
+      ['Эльбрус','Россия','высочайшая в Европе'],['Эверест','Непал/Китай','высочайшая в мире'],['Монблан','Франция/Италия',''],
+      ['Килиманджаро','Танзания',''],['Аконкагуа','Аргентина',''],['Мак-Кинли (Денали)','США','']
+    ]
+  };
+  var geoCur='cap';
+  function geoTab(el,id){
+    if(el){ document.querySelectorAll('#s-geo .tab').forEach(function(t){t.classList.remove('on')}); el.classList.add('on') }
+    geoCur=id; filterGeo();
+  }
+  function filterGeo(){
+    var q=($('geo-q')||{}).value||'';
+    var data=GEO[geoCur]||[];
+    var box=$('geo-list'); box.innerHTML='';
+    data.forEach(function(r){
+      if(q && !r.join(' ').toLowerCase().includes(q.toLowerCase())) return;
+      box.innerHTML+='<div class="list-item"><h4>'+esc(r[0])+(r[1]?' — '+esc(r[1]):'')+'</h4>'+(r[2]?'<p class="tiny">'+esc(r[2])+'</p>':'')+'</div>';
+    });
+  }
+  window.geoTab=geoTab; window.filterGeo=filterGeo;
+
+  /* ===== CHEAT / KONSPEKT ===== */
+  function genCheat(){
+    var subj=$('ch-subj').value, theme=$('ch-theme').value.trim()||'тема';
+    var isCheat=$('cheat-title').textContent.indexOf('Шпаргалка')>=0;
+    var html='<div class="result"><b>'+(isCheat?'Шпаргалка':'Конспект')+':</b> '+esc(subj)+' — '+esc(theme)+'<div class="ans-box">';
+    if(isCheat){
+      html+='<b>Ключевые формулы / правила</b><br>• …<br>• …<br><br><b>Важно помнить</b><br>• …<br><br><b>Типовые задания</b><br>1. … → ответ<br>2. … → ответ';
+    } else {
+      html+='<b>1. Основные понятия</b><br>Определения по теме «'+esc(theme)+'».<br><br><b>2. Правила и формулы</b><br>…<br><br><b>3. Примеры</b><br>…<br><br><b>4. Вопросы для самопроверки</b><br>1. …?<br>2. …?';
+    }
+    html+='</div><p class="tiny">Шаблон. Заполни своими данными из учебника. Можно скопировать и доработать.</p>';
+    html+='<div class="row" style="margin-top:10px"><button class="btn sm" onclick="exportText()">📋 Копировать</button></div></div>';
+    $('cheat-out').innerHTML=html;
+  }
+  function exportText(){
+    var t=$('cheat-out').innerText;
+    if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){toast('Скопировано')});
+    else toast('Скопируй вручную');
+  }
+  window.genCheat=genCheat; window.exportText=exportText;
+
+  /* ===== DEV ===== */
+  function devCmd(cmd){
+    var o=$('dev-out');
+    if(cmd==='debug'){
+      o.innerHTML='Режим: '+(devMode?'разработчик':profile?'профиль':'гость')+
+        '<br>Имя: '+(profile?profile.name:'—')+
+        '<br>Класс: '+(profile?profile.cls:'—')+
+        '<br>Дополнений: '+(JSON.parse(sget('mgdz_adds')||'[]').length)+
+        '<br>Статус: OK';
+    } else if(cmd==='profile'){
+      o.innerHTML=profile?JSON.stringify(profile,null,2):'Нет профиля';
+    } else if(cmd==='reset'){
+      sdel('mgdz_diary'); sdel('mgdz_m6rec'); sdel('mgdz_adds');
+      o.innerHTML='Сессия сброшена (профиль сохранён).';
+    } else if(cmd==='code'){
+      o.innerHTML='DEVMODE-2024-MAKMAR<br>MGDZ marker: 7391';
+    } else if(cmd==='exit'){
+      devMode=false; sdel('mgdz_devmode'); refresh(); go('menu');
+    }
+  }
+  window.devCmd=devCmd;
+
+  /* ===== WORD CHAIN GAME ===== */
+  var wordsChain = [];
+  var wordsUsed = {};
+  var wordsByLetter = null;
+  var wordsTurn = 'player'; // player or bot
+
+  function wordsLastLetter(w){
+    w = w.toLowerCase().replace(/ё/g,'е');
+    var i = w.length - 1;
+    while(i >= 0 && 'ьъый'.indexOf(w[i]) >= 0) i--;
+    return i >= 0 ? w[i] : w[w.length-1];
+  }
+
+  function wordsBuildIndex(){
+    if(wordsByLetter) return;
+    wordsByLetter = {};
+    var list = window.WORDS_RU || [];
+    for(var i=0;i<list.length;i++){
+      var w = list[i].toLowerCase().replace(/ё/g,'е');
+      var L = w[0];
+      if(!wordsByLetter[L]) wordsByLetter[L] = [];
+      wordsByLetter[L].push(w);
+    }
+    $('words-dict-n').textContent = list.length;
+  }
+
+  function wordsRender(){
+    var box = $('words-chain');
+    if(!wordsChain.length){ box.innerHTML = '<p class="muted">Цепочка пуста</p>'; }
+    else {
+      box.innerHTML = wordsChain.map(function(w,i){
+        var who = i % 2 === 0 ? '🤖' : '👤';
+        return '<div class="list-item" style="padding:8px 12px"><b>'+who+'</b> '+esc(w)+'</div>';
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+    if(wordsChain.length){
+      var need = wordsLastLetter(wordsChain[wordsChain.length-1]);
+      $('words-need').textContent = 'Вам на букву «'+need.toUpperCase()+'». Ваш ход!';
+    } else {
+      $('words-need').textContent = '';
+    }
+    $('words-used-n').textContent = wordsChain.length;
+  }
+
+  function wordsStart(){
+    wordsBuildIndex();
+    wordsChain = ['апельсин'];
+    wordsUsed = {'апельсин':1};
+    wordsTurn = 'player';
+    $('words-msg').innerHTML = '';
+    $('words-in').value = '';
+    wordsRender();
+    setTimeout(function(){ try{ $('words-in').focus(); }catch(e){} }, 200);
+  }
+
+  function wordsValidNoun(w){
+    // basic checks; dictionary is the main filter
+    if(w.length < 2) return false;
+    if(!/^[а-яё]+$/i.test(w)) return false;
+    return true;
+  }
+
+  function wordsInDict(w){
+    var list = window.WORDS_RU || [];
+    // binary-ish: index is not sorted uniquely by letter only; use set once
+    if(!window._WORDS_SET){
+      window._WORDS_SET = {};
+      for(var i=0;i<list.length;i++) window._WORDS_SET[list[i].toLowerCase().replace(/ё/g,'е')] = 1;
+    }
+    return !!window._WORDS_SET[w];
+  }
+
+  function wordsSubmit(){
+    var raw = ($('words-in').value || '').trim().toLowerCase().replace(/ё/g,'е');
+    $('words-in').value = '';
+    if(!raw){ toast('Введи слово'); return; }
+    if(wordsTurn !== 'player'){ toast('Сейчас ход бота'); return; }
+
+    if(!wordsValidNoun(raw)){
+      $('words-msg').innerHTML = '<span class="err">Только русские слова из букв, без цифр и пробелов.</span>';
+      return;
+    }
+    if(wordsUsed[raw]){
+      $('words-msg').innerHTML = '<span class="err">Слово «'+esc(raw)+'» уже было.</span>';
+      return;
+    }
+    var need = wordsLastLetter(wordsChain[wordsChain.length-1]);
+    if(raw[0] !== need){
+      $('words-msg').innerHTML = '<span class="err">Нужно на букву «'+need.toUpperCase()+'», а не «'+raw[0].toUpperCase()+'».</span>';
+      return;
+    }
+    if(!wordsInDict(raw)){
+      $('words-msg').innerHTML = '<span class="err">Слова «'+esc(raw)+'» нет в словаре. Попробуй другое.</span>';
+      return;
+    }
+
+    wordsChain.push(raw);
+    wordsUsed[raw] = 1;
+    wordsTurn = 'bot';
+    $('words-msg').innerHTML = '<span class="ok">Принято: '+esc(raw)+'</span>';
+    wordsRender();
+    setTimeout(wordsBotMove, 500);
+  }
+
+  function wordsBotMove(){
+    var need = wordsLastLetter(wordsChain[wordsChain.length-1]);
+    wordsBuildIndex();
+    var cands = (wordsByLetter[need] || []).filter(function(w){ return !wordsUsed[w]; });
+    if(!cands.length){
+      $('words-msg').innerHTML = '<span class="ok">🎉 Бот не знает слова на «'+need.toUpperCase()+'». Ты победил!</span>';
+      wordsTurn = 'player';
+      wordsRender();
+      return;
+    }
+    // prefer medium length
+    cands.sort(function(a,b){ return Math.abs(a.length-6) - Math.abs(b.length-6); });
+    var pick = cands[Math.floor(Math.random() * Math.min(8, cands.length))];
+    wordsChain.push(pick);
+    wordsUsed[pick] = 1;
+    wordsTurn = 'player';
+    $('words-msg').innerHTML = '🤖 Бот: <b>'+esc(pick)+'</b>';
+    wordsRender();
+    try{ $('words-in').focus(); }catch(e){}
+  }
+
+  function wordsHint(){
+    if(!wordsChain.length) return;
+    var need = wordsLastLetter(wordsChain[wordsChain.length-1]);
+    wordsBuildIndex();
+    var cands = (wordsByLetter[need] || []).filter(function(w){ return !wordsUsed[w]; });
+    if(!cands.length){ toast('Нет подсказок на эту букву'); return; }
+    var h = cands[Math.floor(Math.random()*Math.min(5,cands.length))];
+    // show partial
+    var mask = h[0] + h.slice(1).replace(/./g,'·');
+    $('words-msg').innerHTML = '<span class="warn">Подсказка: '+esc(h.slice(0,2))+'… ('+h.length+' букв), на «'+need.toUpperCase()+'»</span>';
+  }
+
+  function wordsSkip(){
+    if(wordsTurn !== 'player'){ toast('Сейчас не твой ход'); return; }
+    $('words-msg').innerHTML = '<span class="warn">Ход пропущен — отвечает бот.</span>';
+    wordsTurn = 'bot';
+    setTimeout(wordsBotMove, 400);
+  }
+
+  function wordsRestart(){ wordsStart(); toast('Новая игра'); }
+
+  function wordsAddList(list, replace){
+    var cleaned = [];
+    var seen = {};
+    list.forEach(function(w){
+      w = String(w).trim().toLowerCase().replace(/ё/g,'е');
+      if(!/^[а-я]{2,20}$/.test(w)) return;
+      if(seen[w]) return;
+      seen[w]=1; cleaned.push(w);
+    });
+    if(!cleaned.length){ toast('Нет подходящих слов'); return 0; }
+    if(replace){
+      window.WORDS_RU = cleaned;
+    } else {
+      var base = window.WORDS_RU || [];
+      var set = {};
+      base.forEach(function(w){ set[w]=1; });
+      cleaned.forEach(function(w){ if(!set[w]){ base.push(w); set[w]=1; } });
+      window.WORDS_RU = base;
+    }
+    window._WORDS_SET = null;
+    wordsByLetter = null;
+    try{ sset('mgdz_words_custom', JSON.stringify(window.WORDS_RU.length>60000?cleaned:null)); }catch(e){}
+    wordsBuildIndex();
+    return cleaned.length;
+  }
+
+  function wordsImportText(){
+    var t = ($('words-import').value||'').trim();
+    if(!t){ toast('Вставь слова'); return; }
+    var list = t.split(/[\n,;]+/);
+    var n = wordsAddList(list, false);
+    $('words-import-msg').innerHTML = n ? '<span class="ok">Добавлено слов: '+n+'. Всего в словаре: '+(window.WORDS_RU||[]).length+'</span>' : '<span class="err">Не удалось добавить</span>';
+    $('words-import').value = '';
+  }
+
+  function wordsReplaceDict(){
+    var t = ($('words-import').value||'').trim();
+    if(!t){ toast('Вставь слова для замены'); return; }
+    if(!confirm('Заменить весь словарь этими словами?')) return;
+    var n = wordsAddList(t.split(/[\n,;]+/), true);
+    $('words-import-msg').innerHTML = n ? '<span class="ok">Словарь заменён. Слов: '+n+'</span>' : '<span class="err">Не удалось</span>';
+    $('words-import').value = '';
+  }
+
+  function wordsImportFile(ev){
+    var f = ev.target.files && ev.target.files[0];
+    if(!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var text = String(reader.result||'');
+      // try fix cp1251 mojibake if needed
+      try{
+        if(/[ÃÐÑ]/.test(text) || /[àáâ]/.test(text.slice(0,200))){
+          // possible mis-decoded
+          try{ text = new TextDecoder('utf-8').decode(reader.result); }catch(e){}
+        }
+      }catch(e){}
+      // if ArrayBuffer path
+      if(reader.result instanceof ArrayBuffer){
+        var u8 = new Uint8Array(reader.result);
+        try{ text = new TextDecoder('utf-8').decode(u8); }
+        catch(e){ text = new TextDecoder('windows-1251').decode(u8); }
+      }
+      var list = text.split(/\r?\n/);
+      var n = wordsAddList(list, false);
+      $('words-import-msg').innerHTML = n ? '<span class="ok">Из файла добавлено: '+n+'. Всего: '+(window.WORDS_RU||[]).length+'</span>' : '<span class="err">В файле нет подходящих слов</span>';
+      wordsBuildIndex();
+    };
+    // read as text utf-8 first
+    reader.readAsText(f, 'utf-8');
+    ev.target.value = '';
+  }
+
+  function wordsClearCustom(){
+    if(!confirm('Сбросить словарь к встроенному (нужен words-ru.js)?')) return;
+    // reload page words from script if available - can't truly reload without refresh
+    location.reload();
+  }
+
+  window.wordsStart = wordsStart;
+  window.wordsSubmit = wordsSubmit;
+  window.wordsHint = wordsHint;
+  window.wordsSkip = wordsSkip;
+  window.wordsRestart = wordsRestart;
+  window.wordsImportText = wordsImportText;
+  window.wordsReplaceDict = wordsReplaceDict;
+  window.wordsImportFile = wordsImportFile;
+  window.wordsClearCustom = wordsClearCustom;
+
+  /* ===== SECRET KEY LISTENER ===== */
+  var secretBuf='';
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA') return;
+    secretBuf+=(e.key||'').toUpperCase();
+    if(secretBuf.length>30) secretBuf=secretBuf.slice(-30);
+    if(secretBuf.indexOf('DEVMODE-2024-MAKMAR')>=0){
+      secretBuf='';
+      devMode=true; sset('mgdz_devmode','1'); refresh();
+      toast('🛠 Dev mode');
+      go('dev');
+    }
+  });
+
+
+  /* ===== NEW YEAR COUNTDOWN + SNOW ===== */
+  (function(){
+    var target = new Date('2027-01-01T00:00:00').getTime();
+    var el = document.getElementById('ny-timer');
+    var sub = document.getElementById('ny-sub');
+    var banner = document.getElementById('ny-banner');
+    function tick(){
+      var now = Date.now();
+      var d = target - now;
+      if(d <= 0){
+        if(el) el.innerHTML = '<span class="ny-congrats">🎉 С Новым Годом!</span>';
+        if(sub) sub.textContent = 'Счастливого 2027!';
+        if(banner) banner.style.background = 'linear-gradient(135deg,rgba(255,107,107,.2),rgba(241,196,15,.2))';
+        return;
+      }
+      var days = Math.floor(d / 86400000);
+      var hrs = Math.floor((d % 86400000) / 3600000);
+      var mins = Math.floor((d % 3600000) / 60000);
+      var secs = Math.floor((d % 60000) / 1000);
+      if(el) el.textContent = String(days).padStart(2,'0') + ' : ' + String(hrs).padStart(2,'0') + ' : ' + String(mins).padStart(2,'0') + ' : ' + String(secs).padStart(2,'0');
+      if(sub) sub.textContent = 'дней : часов : минут : секунд';
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // Snowflakes
+    var flakes = ['❄','❅','❆','✻','✼'];
+    function spawnSnow(){
+      try {
+        var s = document.createElement('div');
+        s.className = 'snowflake';
+        s.textContent = flakes[Math.floor(Math.random()*flakes.length)];
+        var dur = 7 + Math.random()*9;
+        s.style.left = (Math.random()*100) + 'vw';
+        s.style.fontSize = (0.7 + Math.random()*1.2) + 'rem';
+        s.style.opacity = String(0.45 + Math.random()*0.4);
+        s.style.animationDuration = dur + 's';
+        document.body.appendChild(s);
+        setTimeout(function(){ try{ s.remove(); }catch(e){} }, (dur + 0.8) * 1000);
+      } catch(e) {}
+    }
+    for(var i=0;i<20;i++) setTimeout(spawnSnow, i*350);
+    setInterval(spawnSnow, 600);
+  })();
+
+
+  /* ===== LOCAL ADMIN PANEL ===== */
+  var LocalAdmin = {
+    open: function(){
+      if(!(profile && profile.admin) && !devMode){ toast('Нужны права админа или Dev'); return; }
+      go('local-admin');
+      LocalAdmin.refresh();
+    },
+    refresh: function(){
+      var st = $('la-stats'); if(!st) return;
+      var viol = (window.Moderation && Moderation.getViolations()) || [];
+      var social = {};
+      try{ social = JSON.parse(sget('mgdz_social')||'{}')||{}; }catch(e){}
+      var chats = Object.keys(social.chats||{}).length;
+      var msgs = 0;
+      Object.keys(social.messages||{}).forEach(function(k){ msgs += (social.messages[k]||[]).length; });
+      var ug = (social.user_gdz||[]).length;
+      var users = {};
+      try{ users = JSON.parse(sget('mgdz_users')||'{}')||{}; }catch(e){}
+      st.innerHTML = '<b>Статистика (локально)</b><br>Нарушений фильтра: <b>'+viol.length+
+        '</b><br>Чатов: <b>'+chats+'</b> · сообщений: <b>'+msgs+
+        '</b><br>ГДЗ от пользователей: <b>'+ug+
+        '</b><br>Локальных аккаунтов: <b>'+Object.keys(users).length+'</b>'+
+        '<br><span class="tiny">Фильтр: мат, угрозы, запрещённые темы</span>';
+      $('la-out').innerHTML = '';
+    },
+    showViolations: function(){
+      var list = (window.Moderation && Moderation.getViolations()) || [];
+      var o = $('la-out'); if(!o) return;
+      if(!list.length){ o.innerHTML='<div class="ans-box">Нарушений нет.</div>'; return; }
+      var h = '<h3>🚩 Журнал фильтра</h3>';
+      list.slice(0,80).forEach(function(v){
+        h += '<div class="ans-box" style="margin-top:8px"><b>'+esc(v.type||'')+'</b> · '+esc(v.reason||'')+
+          ' · <span class="tiny">'+(v.ts?new Date(v.ts).toLocaleString('ru-RU'):'')+'</span>'+
+          '<br>от: '+esc(v.from||'—')+' · match: <code>'+esc(v.match||'')+'</code>'+
+          '<br><span class="tiny">'+esc((v.text||'').slice(0,180))+'</span></div>';
+      });
+      o.innerHTML = h;
+    },
+    showChats: function(){
+      var o=$('la-out'); if(!o) return;
+      var social={};
+      try{ social=JSON.parse(sget('mgdz_social')||'{}')||{}; }catch(e){}
+      var chats=social.chats||{}, messages=social.messages||{};
+      var keys=Object.keys(chats);
+      if(!keys.length){ o.innerHTML='<div class="ans-box">Чатов нет.</div>'; return; }
+      var h='<h3>💬 Чаты</h3>';
+      keys.forEach(function(id){
+        var c=chats[id];
+        h+='<button class="btn" onclick="LocalAdmin.openChat(\''+esc(id)+'\')">'+esc(c.title||id)+
+          '<br><span class="tiny">'+esc(c.last||'')+'</span></button>';
+      });
+      o.innerHTML=h;
+    },
+    openChat: function(cid){
+      var o=$('la-out'); if(!o) return;
+      var social={};
+      try{ social=JSON.parse(sget('mgdz_social')||'{}')||{}; }catch(e){}
+      var msgs=(social.messages&&social.messages[cid])||[];
+      var h='<h3>Чат '+esc(cid)+'</h3><button class="btn sm" onclick="LocalAdmin.showChats()">← к списку</button>';
+      msgs.forEach(function(m){
+        h+='<div class="ans-box" style="margin-top:6px"><b>'+esc(m.from)+'</b> <span class="tiny">'+esc(String(m.ts||''))+'</span>'+
+          (m.report?' 🚩':'')+'<br>'+esc(m.text||'')+
+          (m.image?'<br><img src="'+m.image+'" style="max-width:100%;border-radius:8px">':'')+
+          '<br><button class="btn sm danger" onclick="LocalAdmin.delMsg(\''+esc(cid)+'\',\''+esc(m.id)+'\')">Удалить</button></div>';
+      });
+      o.innerHTML=h;
+    },
+    delMsg: function(cid, mid){
+      var social={};
+      try{ social=JSON.parse(sget('mgdz_social')||'{}')||{}; }catch(e){}
+      if(!social.messages||!social.messages[cid]) return;
+      social.messages[cid]=social.messages[cid].filter(function(m){return m.id!==mid});
+      sset('mgdz_social', JSON.stringify(social));
+      toast('Удалено');
+      LocalAdmin.openChat(cid);
+      LocalAdmin.refresh();
+    },
+    showUsers: function(){
+      var o=$('la-out'); if(!o) return;
+      var users={};
+      try{ users=JSON.parse(sget('mgdz_users')||'{}')||{}; }catch(e){}
+      var keys=Object.keys(users);
+      if(!keys.length){ o.innerHTML='<div class="ans-box">Локальных аккаунтов нет.</div>'; return; }
+      var h='<h3>👥 Аккаунты (localStorage)</h3>';
+      keys.forEach(function(k){
+        var u=users[k];
+        h+='<div class="ans-box" style="margin-top:6px"><b>'+esc(u.name||k)+'</b>'+
+          (u.admin?' 👑':'')+(u.banned?' 🚫':'')+
+          '<br><span class="tiny">класс '+(esc(u.cls||'—'))+' · '+(u.points||0)+' очков</span>'+
+          '<div class="row" style="margin-top:6px">'+
+          '<button class="btn sm" onclick="LocalAdmin.toggleBan(\''+esc(k)+'\')">'+(u.banned?'Разбан':'Бан')+'</button>'+
+          '<button class="btn sm" onclick="LocalAdmin.makeAdmin(\''+esc(k)+'\')">Админ</button>'+
+          '<button class="btn sm danger" onclick="LocalAdmin.delUser(\''+esc(k)+'\')">Удалить</button></div></div>';
+      });
+      o.innerHTML=h;
+    },
+    toggleBan: function(key){
+      var users=getUsers();
+      if(!users[key]) return;
+      users[key].banned=!users[key].banned;
+      saveUsers(users);
+      toast(users[key].banned?'Забанен локально':'Разбан');
+      LocalAdmin.showUsers();
+    },
+    makeAdmin: function(key){
+      var users=getUsers();
+      if(!users[key]) return;
+      users[key].admin=true;
+      saveUsers(users);
+      toast('Локальный админ');
+      LocalAdmin.showUsers();
+    },
+    delUser: function(key){
+      if(!confirm('Удалить локальный аккаунт '+key+'?')) return;
+      var users=getUsers();
+      delete users[key];
+      saveUsers(users);
+      toast('Удалён');
+      LocalAdmin.showUsers();
+      LocalAdmin.refresh();
+    },
+    showUserGdz: function(){
+      var o=$('la-out'); if(!o) return;
+      var social={};
+      try{ social=JSON.parse(sget('mgdz_social')||'{}')||{}; }catch(e){}
+      var list=social.user_gdz||[];
+      if(!list.length){ o.innerHTML='<div class="ans-box">Пусто.</div>'; return; }
+      var h='<h3>📘 User GDZ</h3>';
+      list.forEach(function(it){
+        h+='<div class="ans-box" style="margin-top:8px"><b>№ '+esc(it.num)+'</b> · '+esc(it.author||'')+
+          '<br><span class="tiny">'+esc((it.solution||'').slice(0,200))+'</span>'+
+          '<br><button class="btn sm danger" onclick="LocalAdmin.delUgdz(\''+esc(it.id)+'\')">Удалить</button></div>';
+      });
+      o.innerHTML=h;
+    },
+    delUgdz: function(id){
+      var social={};
+      try{ social=JSON.parse(sget('mgdz_social')||'{}')||{}; }catch(e){}
+      social.user_gdz=(social.user_gdz||[]).filter(function(x){return x.id!==id});
+      sset('mgdz_social', JSON.stringify(social));
+      toast('Удалено');
+      LocalAdmin.showUserGdz();
+      LocalAdmin.refresh();
+    },
+    clearViolations: function(){
+      if(window.Moderation) Moderation.clearViolations();
+      toast('Журнал очищен');
+      LocalAdmin.refresh();
+      LocalAdmin.showViolations();
+    },
+    wipeSocial: function(){
+      if(!confirm('Удалить все локальные чаты, user-ГДЗ и директорию?')) return;
+      sdel('mgdz_social');
+      toast('Соц. данные сброшены');
+      LocalAdmin.refresh();
+    }
+  };
+  window.LocalAdmin = LocalAdmin;
+
+  /* ===== INIT ===== */
+  if(profile || sget('mgdz_mode')==='guest'){ buildMenu(); go('menu') }
+  else go('start');
+  refresh();
+})();
+</script>
+<script src="i18n.js"></script>
+<script src="onboarding.js"></script>
+<script src="ai-client.js"></script>
+<script src="admin-extra.js"></script>
+<script src="moderation.js"></script>
+<script src="social.js"></script>
+<script src="catalog.js"></script>
+</body>
+</html>
